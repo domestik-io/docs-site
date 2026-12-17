@@ -17,12 +17,13 @@ make dev
 
 Le site est alors disponible sur <http://localhost:4321> (page d'accueil : <http://localhost:4321/fr/>).
 
-| Cible | Effet |
-|---|---|
-| `make install` | Installe les dépendances dans le volume Docker (`pnpm install --frozen-lockfile`). |
-| `make dev` | Démarre le serveur de développement en arrière-plan, avec rechargement à chaud. |
-| `make dev-logs` | Suit les logs du serveur. |
-| `make dev-down` | Arrête le serveur (les volumes sont conservés). |
+| Cible           | Effet                                                                                           |
+| --------------- | ----------------------------------------------------------------------------------------------- |
+| `make install`  | Installe les dépendances dans le volume Docker (`pnpm install --frozen-lockfile`).              |
+| `make dev`      | Démarre le serveur de développement en arrière-plan, avec rechargement à chaud.                 |
+| `make dev-logs` | Suit les logs du serveur.                                                                       |
+| `make dev-down` | Arrête le serveur (les volumes sont conservés).                                                 |
+| `make check`    | Lance build, lint, format, stylelint, typecheck, knip et tests dans le conteneur (comme la CI). |
 
 Si `docs-content` est vide, lancer `git submodule update --init`.
 

@@ -1,0 +1,5 @@
+docs-content/
+dist/
+.astro/
+pnpm-lock.yaml
+CHANGELOG.md

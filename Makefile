@@ -1,4 +1,4 @@
-.PHONY: help install dev dev-logs dev-down check-content
+.PHONY: help install dev dev-logs dev-down check-content check check-in-container
 
 CONTENT_DIR := $(if $(DOCS_CONTENT_DIR),$(DOCS_CONTENT_DIR),docs-content)
 
@@ -20,3 +20,16 @@ dev-logs: ## Follow the dev server logs
 
 dev-down: ## Stop the dev server (volumes are kept)
 	docker compose down
+
+check: check-content ## Run build, lint, format, typecheck, knip and tests in the container (same as CI)
+	docker compose run --rm dev make check-in-container
+
+check-in-container:
+	pnpm install --frozen-lockfile
+	pnpm build
+	pnpm lint
+	pnpm format:check
+	pnpm stylelint
+	pnpm typecheck
+	pnpm knip
+	pnpm test

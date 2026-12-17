@@ -12,6 +12,9 @@ RUN npm install -g corepack@0.37.0 \
 
 FROM base AS check
 ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends make \
+ && rm -rf /var/lib/apt/lists/*
 RUN npx -y playwright@1.66.0 install --with-deps chromium \
  && chmod -R a+rX /ms-playwright
 USER node
