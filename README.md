@@ -34,3 +34,7 @@ Pour voir une page en cours d'écriture, monter un clone de travail de `docs-con
 ```sh
 DOCS_CONTENT_DIR=../docs-content make dev
 ```
+
+### Changer un menu
+
+Les menus vivent dans `docs-content` (`fr/<domaine>/menu.ts`) et sont lus au démarrage de la configuration Astro : un changement de menu n'est pas rechargé à chaud. Relancer `make dev` après un changement de menu.

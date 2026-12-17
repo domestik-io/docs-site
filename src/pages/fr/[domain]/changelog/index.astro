@@ -1,0 +1,41 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { getCollection } from "astro:content";
+import { domainMenus } from "../../../../sidebar/menus";
+
+export function getStaticPaths() {
+  return domainMenus.map(({ domain, menu }) => ({
+    params: { domain },
+    props: { label: menu.label },
+  }));
+}
+
+const { domain } = Astro.params;
+const { label } = Astro.props;
+
+const entries = (await getCollection("docs"))
+  .filter(({ id }) => id.startsWith(`fr/${domain}/changelog/`))
+  .sort(
+    (a, b) => b.data.dates.posted.getTime() - a.data.dates.posted.getTime(),
+  );
+const latest = entries[0]?.data.dates.posted ?? new Date();
+const date = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" });
+---
+
+<StarlightPage
+  frontmatter={{
+    title: `Nouveautés ${label}`,
+    description: `Les nouveautés de la documentation ${label}.`,
+    tags: "changelog",
+    dates: { posted: latest, validation: latest },
+  }}
+>
+  <ul>
+    {entries.map((entry) => (
+      <li>
+        <a href={`/${entry.id}/`}>{entry.data.title}</a> (
+        {date.format(entry.data.dates.posted)})<p>{entry.data.description}</p>
+      </li>
+    ))}
+  </ul>
+</StarlightPage>

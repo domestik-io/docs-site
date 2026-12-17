@@ -173,3 +173,4 @@ Keep the rules as they are. Do not turn one off to make a file pass.
 - Theme: `src/styles/theme.css` imports Tailwind and, later, the `@domestik-io/tokens` theme. It is wired into Starlight through `customCss` in `astro.config.ts`. The `--sl-*` variables map to the tokens there and nowhere else.
 - Remark plugins live in `src/plugins/` (one file per responsibility). They resolve `.mdx` links and content macros.
 - `.astro` markup is linted by `eslint-plugin-astro` and the Tailwind class rules, with `astro-eslint-parser`. Prettier uses `prettier-plugin-astro`.
+- Menus: each domain has `fr/<domain>/menu.ts` in `docs-content`, registered in `src/sidebar/menus.ts`. They are read when the Astro config loads, so restart with `make dev` after a menu change (no hot reload). The build fails when a page is in no menu or a menu entry has no page (`src/sidebar/check-coverage.ts`). Home and changelog entries are exempt.

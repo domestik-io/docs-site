@@ -4,15 +4,19 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import { pageIndex } from "./src/content/page-index";
 import { remarkResolveMdxLinks } from "./src/remark/resolve-mdx-links";
+import { checkCoverage } from "./src/sidebar/check-coverage";
+import { domainMenus } from "./src/sidebar/menus";
+import { toSidebar } from "./src/sidebar/to-sidebar";
 
 const contentRoot = "./docs-content";
+const pages = pageIndex(contentRoot);
+
+checkCoverage(pages, domainMenus);
 
 export default defineConfig({
   markdown: {
     processor: unified({
-      remarkPlugins: [
-        [remarkResolveMdxLinks, { contentRoot, pages: pageIndex(contentRoot) }],
-      ],
+      remarkPlugins: [[remarkResolveMdxLinks, { contentRoot, pages }]],
     }),
   },
   vite: { plugins: [tailwindcss()] },
@@ -20,6 +24,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "Domestik",
+      sidebar: toSidebar("fr", domainMenus),
       customCss: ["./src/styles/theme.css"],
       defaultLocale: "fr",
       locales: { fr: { label: "Français", lang: "fr" } },
