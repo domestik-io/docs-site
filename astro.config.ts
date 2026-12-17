@@ -3,6 +3,7 @@ import starlight from "@astrojs/starlight";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import { pageIndex } from "./src/content/page-index";
+import { remarkInjectMacroImport } from "./src/remark/inject-macro-import";
 import { remarkResolveMdxLinks } from "./src/remark/resolve-mdx-links";
 import { checkCoverage } from "./src/sidebar/check-coverage";
 import { domainMenus } from "./src/sidebar/menus";
@@ -16,7 +17,10 @@ checkCoverage(pages, domainMenus);
 export default defineConfig({
   markdown: {
     processor: unified({
-      remarkPlugins: [[remarkResolveMdxLinks, { contentRoot, pages }]],
+      remarkPlugins: [
+        [remarkResolveMdxLinks, { contentRoot, pages }],
+        remarkInjectMacroImport,
+      ],
     }),
   },
   vite: { plugins: [tailwindcss()] },

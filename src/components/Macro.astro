@@ -1,0 +1,18 @@
+---
+import { getEntry, render } from "astro:content";
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const entry = await getEntry("macros", id);
+if (!entry) {
+  throw new Error(
+    `${Astro.url.pathname}: the macro "${id}" does not exist in docs-content/macros.`,
+  );
+}
+const { Content } = await render(entry);
+---
+
+<Content />
