@@ -99,7 +99,7 @@ export default tseslint.config(
         entryPoint: "src/styles/theme.css",
       },
     },
-    rules: tailwindRules,
+    rules: { ...tailwindRules, ...noHexColor },
   },
   {
     files: ["**/*.{js,ts}"],

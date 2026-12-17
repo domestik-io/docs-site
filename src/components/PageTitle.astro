@@ -1,0 +1,18 @@
+---
+// Starlight's table of contents and skip link target this id.
+const PAGE_TITLE_ID = "_top";
+
+const { entry, id, lang } = Astro.locals.starlightRoute;
+// The home page of a language is the entry named after the language ("fr").
+const isHome = id === lang;
+---
+
+<h1
+  id={PAGE_TITLE_ID}
+  class:list={[
+    "pt-2xl text-on-surface",
+    isHome ? "text-brand-xl" : "text-headline-lg",
+  ]}
+>
+  {entry.data.title}
+</h1>

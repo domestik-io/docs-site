@@ -2,6 +2,7 @@ import { unified } from "@astrojs/markdown-remark";
 import starlight from "@astrojs/starlight";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
+import { expressiveCode } from "./src/expressive-code";
 import { pageIndex } from "./src/content/page-index";
 import { remarkInjectMacroImport } from "./src/remark/inject-macro-import";
 import { remarkResolveMdxLinks } from "./src/remark/resolve-mdx-links";
@@ -30,6 +31,12 @@ export default defineConfig({
       title: "Domestik",
       sidebar: toSidebar("fr", domainMenus),
       customCss: ["./src/styles/theme.css"],
+      components: {
+        Header: "./src/components/Header.astro",
+        PageTitle: "./src/components/PageTitle.astro",
+        SiteTitle: "./src/components/SiteTitle.astro",
+      },
+      expressiveCode,
       defaultLocale: "fr",
       locales: { fr: { label: "Français", lang: "fr" } },
     }),

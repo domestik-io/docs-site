@@ -1,1 +1,79 @@
-@import "tailwindcss";
+@layer base, starlight, theme, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "@domestik-io/tokens/theme.css";
+@import "@domestik-io/assets/fonts.css";
+
+/* Starlight keeps its own variable names: each one points to a token, none has a value of its own. */
+@layer theme {
+  :root {
+    --sl-color-white: var(--color-on-surface);
+    --sl-color-gray-1: var(--color-on-surface);
+    --sl-color-text: var(--color-on-surface);
+    --sl-color-gray-2: var(--color-on-surface-variant);
+    --sl-color-gray-3: var(--color-on-surface-variant);
+    --sl-color-gray-4: var(--color-outline);
+    --sl-color-gray-5: var(--color-outline-variant);
+    --sl-color-hairline: var(--color-outline-variant);
+    --sl-color-hairline-light: var(--color-outline-variant);
+    --sl-color-hairline-shade: var(--color-outline-variant);
+    --sl-color-gray-6: var(--color-surface-container);
+    --sl-color-gray-7: var(--color-surface-container);
+    --sl-color-bg-inline-code: var(--color-surface-container);
+    --sl-color-black: var(--color-surface);
+    --sl-color-bg: var(--color-surface);
+    --sl-color-bg-nav: var(--color-surface-container-low);
+    --sl-color-bg-sidebar: var(--color-surface-container-low);
+    --sl-color-accent-low: var(--color-primary-container);
+    --sl-color-accent: var(--color-primary);
+    --sl-color-text-accent: var(--color-primary);
+    --sl-color-bg-accent: var(--color-primary);
+    --sl-color-accent-high: var(--color-on-primary-container);
+    --sl-color-text-invert: var(--color-on-primary);
+    --sl-color-red-low: var(--color-error-container);
+    --sl-color-red: var(--color-error);
+    --sl-color-red-high: var(--color-on-error-container);
+    --sl-color-green-low: var(--color-success-container);
+    --sl-color-green: var(--color-success);
+    --sl-color-green-high: var(--color-on-success-container);
+    --sl-color-orange-low: var(--color-warning-container);
+    --sl-color-orange: var(--color-warning);
+    --sl-color-orange-high: var(--color-on-warning-container);
+    --sl-color-blue-low: var(--color-primary-container);
+    --sl-color-blue: var(--color-outline);
+    --sl-color-blue-high: var(--color-on-primary-container);
+    --sl-color-purple-low: var(--color-surface-container-high);
+    --sl-color-purple: var(--color-secondary);
+    --sl-color-purple-high: var(--color-on-surface);
+    --sl-color-backdrop-overlay: color-mix(
+      in srgb,
+      var(--color-brand-navy) 66%,
+      transparent
+    );
+    --sl-font: var(--font-sans);
+    --sl-font-mono: var(--font-mono);
+    --sl-text-body: var(--text-body-md);
+    --sl-text-body-sm: var(--text-body-sm);
+    --sl-text-xs: var(--text-label-md);
+    --sl-text-code: var(--text-mono-md);
+    --sl-text-code-sm: var(--text-mono-sm);
+    --sl-text-h1: var(--text-headline-lg);
+    --sl-text-h2: var(--text-headline-md);
+    --sl-text-h3: var(--text-title-md);
+    --sl-text-h4: var(--text-title-md);
+    --sl-text-h5: var(--text-body-md);
+    --sl-sidebar-width: var(--container-sidebar-width);
+    --sl-content-pad-x: var(--spacing-3xl);
+    --sl-nav-pad-x: var(--spacing-xl);
+  }
+}
+
+/* Starlight marks the current page with a solid fill: the charter wants the soft container. */
+@layer components {
+  .sidebar-content a[aria-current="page"] {
+    background-color: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+    border-radius: var(--radius-md);
+  }
+}

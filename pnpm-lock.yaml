@@ -194,6 +194,12 @@ importers:
       '@astrojs/starlight':
         specifier: 0.43.3
         version: 0.43.3(@astrojs/markdown-remark@7.4.0)(astro@7.5.2(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.12)(@typescript-eslint/types@8.76.0)(jiti@2.7.0)(yaml@2.9.1))(typescript@6.0.3)
+      '@domestik-io/assets':
+        specifier: 1.0.0
+        version: 1.0.0
+      '@domestik-io/tokens':
+        specifier: 1.1.0
+        version: 1.1.0
       astro:
         specifier: 7.5.2
         version: 7.5.2(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.12)(@typescript-eslint/types@8.76.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -758,6 +764,14 @@ packages:
   '@ctrl/tinycolor@4.3.2':
     resolution: {integrity: sha512-2UDbkHfMvSXVPLkj7VEwS9NMtu/miOOwkHGn7loA8zxUROlwpJF1UYqXfaIHIaHD4o5a80ouir6QyXbimLk9fg==}
     engines: {node: '>=14'}
+
+  '@domestik-io/assets@1.0.0':
+    resolution: {integrity: sha512-dgh5JHzwADWCFZEjRsREL3k/VYj/mcOZ82zuOPxgo/713GdQW8KFnQKrZfjWDJRybXvid+K+3Uv2TT8d++gyGQ==}
+    engines: {node: '>=26.15.1 <27'}
+
+  '@domestik-io/tokens@1.1.0':
+    resolution: {integrity: sha512-YQLLHB+xPBjLsn8da+YqO1F/h44CQZXltJK2jqKudv2X3qXA/kqrgqbh0ADGFTLFPx5hEuCRQZceRrzhPAjxKA==}
+    engines: {node: '>=26.15.1 <27'}
 
   '@dual-bundle/import-meta-resolve@4.2.1':
     resolution: {integrity: sha512-id+7YRUgoUX6CgV0DtuhirQWodeeA7Lf4i2x71JS/vtA5pRb/hIGWlw+G6MeXvsM+MXrz0VAydTGElX1rAfgPg==}
@@ -4467,6 +4481,10 @@ snapshots:
       postcss-selector-parser: 7.2.1
 
   '@ctrl/tinycolor@4.3.2': {}
+
+  '@domestik-io/assets@1.0.0': {}
+
+  '@domestik-io/tokens@1.1.0': {}
 
   '@dual-bundle/import-meta-resolve@4.2.1': {}
 
