@@ -1,0 +1,17 @@
+services:
+  dev:
+    build: { context: ., target: check }
+    user: node
+    working_dir: /app
+    command: pnpm exec astro dev --host 0.0.0.0 --port 4321
+    ports: ["127.0.0.1:4321:4321"]
+    environment:
+      ASTRO_TELEMETRY_DISABLED: "1"
+    volumes:
+      - .:/app
+      - ${DOCS_CONTENT_DIR:-./docs-content}:/app/docs-content
+      - node_modules:/app/node_modules
+      - pnpm-store:/home/node/.local/share/pnpm/store
+volumes:
+  node_modules: {}
+  pnpm-store: {}
