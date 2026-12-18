@@ -14,7 +14,8 @@ test("every internal link and anchor of the CI guide resolves", async ({
     const path = queue.shift() ?? "";
     await page.goto(path);
     const hrefs = await page
-      .locator("main a[href]")
+      // The sidebar and the header too: a broken sidebar URL fails here, not only in a manual look.
+      .locator("main a[href], .sidebar-content a[href], header a[href]")
       .evaluateAll((anchors) =>
         anchors.map((anchor) => anchor.getAttribute("href") ?? ""),
       );

@@ -4,9 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import { expressiveCode } from "./src/expressive-code";
 import { pageIndex } from "./src/content/page-index";
-import { remarkInjectMacroImport } from "./src/remark/inject-macro-import";
-import { remarkMermaidBlocks } from "./src/remark/mermaid-blocks";
-import { remarkResolveMdxLinks } from "./src/remark/resolve-mdx-links";
+import { contentRemarkPlugins } from "./src/remark/chain";
 import { checkCoverage } from "./src/sidebar/check-coverage";
 import { domainMenus } from "./src/sidebar/menus";
 import { toSidebar } from "./src/sidebar/to-sidebar";
@@ -19,11 +17,7 @@ checkCoverage(pages, domainMenus);
 export default defineConfig({
   markdown: {
     processor: unified({
-      remarkPlugins: [
-        remarkMermaidBlocks,
-        [remarkResolveMdxLinks, { contentRoot, pages }],
-        remarkInjectMacroImport,
-      ],
+      remarkPlugins: contentRemarkPlugins(contentRoot, pages),
     }),
   },
   vite: { plugins: [tailwindcss()] },

@@ -1,23 +1,29 @@
 import type { Code, Paragraph, Root } from "mdast";
 import { visit } from "unist-util-visit";
 
-interface Hast {
-  type: "element" | "text";
-  tagName?: string;
-  properties?: Record<string, unknown>;
-  children?: Hast[];
-  value?: string;
+type HastProperty = string | number | boolean | string[];
+
+interface HastText {
+  type: "text";
+  value: string;
+}
+
+interface HastElement {
+  type: "element";
+  tagName: string;
+  properties: Record<string, HastProperty>;
+  children: (HastElement | HastText)[];
 }
 
 function element(
   tagName: string,
-  properties: Record<string, unknown>,
-  ...children: Hast[]
-): Hast {
+  properties: Record<string, HastProperty>,
+  ...children: (HastElement | HastText)[]
+): HastElement {
   return { type: "element", tagName, properties, children };
 }
 
-function text(value: string): Hast {
+function text(value: string): HastText {
   return { type: "text", value };
 }
 

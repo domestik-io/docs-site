@@ -80,7 +80,7 @@
 
   .sidebar-content summary .large {
     font-size: var(--text-label-lg);
-    font-weight: 700;
+    font-weight: var(--text-label-lg--font-weight);
   }
 
   /* No rule between the title block and the article. */
@@ -105,7 +105,7 @@
   .pagination-links .link-title {
     color: var(--color-on-surface);
     font-size: var(--text-title-md);
-    font-weight: 600;
+    font-weight: var(--text-title-md--font-weight);
   }
 
   /* Table of contents: a rule on the left, a strong one on the current entry. */

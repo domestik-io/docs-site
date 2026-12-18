@@ -15,6 +15,11 @@ export default {
     "declaration-no-important": true,
     "at-rule-disallowed-list": ["apply", "config"],
     "color-no-hex": true,
+    // Kebab-case, plus the `--<name>--<property>` form of the tokens' text styles (`--text-title-md--font-weight`).
+    "custom-property-pattern": [
+      "^[a-z][a-z0-9]*(-[a-z0-9]+)*(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+      { message: "Expected a kebab-case custom property name" },
+    ],
     "color-named": "never",
     "function-disallowed-list": [
       "rgb",

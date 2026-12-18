@@ -1,18 +1,25 @@
 ---
+import { isDated } from "../content/undated";
 import { breadcrumbGroups } from "../sidebar/breadcrumb";
+import { domainMenus } from "../sidebar/menus";
 
 // Starlight's table of contents and skip link target this id.
 const PAGE_TITLE_ID = "_top";
 
 const { entry, id, lang, sidebar, siteTitleHref } = Astro.locals.starlightRoute;
 const t = Astro.locals.t;
-// The home page of a language is the entry named after the language ("fr").
+// The home page of a language is the entry named after the language ("fr"), the home page of a
+// domain is the entry named after the domain ("fr/ci").
 const isHome = id === lang;
+const isDomainHome = domainMenus.some(
+  ({ domain }) => id === `${lang}/${domain}`,
+);
 const groups = breadcrumbGroups(sidebar);
+const validation = entry.data.dates.validation;
 const updated = new Intl.DateTimeFormat(lang, {
   dateStyle: "long",
   timeZone: "UTC",
-}).format(entry.data.dates.validation);
+}).format(validation);
 ---
 
 <div class="flex flex-col gap-md pt-2xl">
@@ -25,21 +32,31 @@ const updated = new Intl.DateTimeFormat(lang, {
         {t("domestik.siteTitle.section")}
       </a>
       {groups.map((label) => (
-        <span>/ {label}</span>
+        <span>
+          <span aria-hidden="true">/</span> {label}
+        </span>
       ))}
-      <span class="font-semibold text-on-surface">/ {entry.data.title}</span>
+      <span class="font-semibold text-on-surface">
+        <span aria-hidden="true">/</span> {entry.data.title}
+      </span>
     </nav>
   )}
   <h1
     id={PAGE_TITLE_ID}
     class:list={[
       "text-on-surface",
-      isHome ? "text-brand-xl" : "text-headline-lg",
+      isHome
+        ? "text-brand-xl"
+        : isDomainHome
+          ? "text-brand-lg"
+          : "text-headline-lg",
     ]}
   >
     {entry.data.title}
   </h1>
-  <p class="text-body-sm text-on-surface-variant">
-    {t("domestik.page.lastUpdated", { date: updated })}
-  </p>
+  {isDated(validation) && (
+    <p class="text-body-sm text-on-surface-variant">
+      {t("domestik.page.lastUpdated", { date: updated })}
+    </p>
+  )}
 </div>

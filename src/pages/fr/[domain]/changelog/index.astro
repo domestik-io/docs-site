@@ -1,6 +1,7 @@
 ---
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import { getCollection } from "astro:content";
+import { UNDATED } from "../../../../content/undated";
 import { domainMenus } from "../../../../sidebar/menus";
 
 export function getStaticPaths() {
@@ -16,10 +17,15 @@ const { label } = Astro.props;
 const entries = (await getCollection("docs"))
   .filter(({ id }) => id.startsWith(`fr/${domain}/changelog/`))
   .sort(
-    (a, b) => b.data.dates.posted.getTime() - a.data.dates.posted.getTime(),
+    (a, b) =>
+      b.data.dates.posted.getTime() - a.data.dates.posted.getTime() ||
+      b.id.localeCompare(a.id),
   );
-const latest = entries[0]?.data.dates.posted ?? new Date();
-const date = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" });
+const latest = entries[0]?.data.dates.posted ?? UNDATED;
+const date = new Intl.DateTimeFormat("fr-FR", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
 ---
 
 <StarlightPage
@@ -30,12 +36,16 @@ const date = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" });
     dates: { posted: latest, validation: latest },
   }}
 >
-  <ul>
-    {entries.map((entry) => (
-      <li>
-        <a href={`/${entry.id}/`}>{entry.data.title}</a> (
-        {date.format(entry.data.dates.posted)})<p>{entry.data.description}</p>
-      </li>
-    ))}
-  </ul>
+  {entries.length === 0 ? (
+    <p>Aucune nouveauté pour l'instant.</p>
+  ) : (
+    <ul>
+      {entries.map((entry) => (
+        <li>
+          <a href={`/${entry.id}/`}>{entry.data.title}</a> (
+          {date.format(entry.data.dates.posted)})<p>{entry.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  )}
 </StarlightPage>
