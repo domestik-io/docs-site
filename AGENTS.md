@@ -169,7 +169,7 @@ Keep the rules as they are. Do not turn one off to make a file pass.
 ## Repo-specific notes (docs-site)
 
 - Content: the pages live in `docs-content`, a git submodule (`git submodule update --init`). To edit pages live, mount a working clone with `DOCS_CONTENT_DIR=../docs-content make dev`. Never edit the submodule from this repo.
-- Everything runs in Docker (no Node on the host). `make install`, `make dev`, `make dev-logs`, `make dev-down`. `make check` runs `check-in-container` in the same image as CI: install, build, lint, format check, stylelint, typecheck (`astro check` and `tsc`), knip, tests.
+- Everything runs in Docker (no Node on the host). `make install`, `make dev`, `make dev-logs`, `make dev-down`. `make check` runs `check-in-container` in the same image as CI: install, build, lint, format check, stylelint, typecheck (`astro check` and `tsc`), knip, tests, then the end-to-end tests (`pnpm test:e2e`: Playwright on the built site, with axe in both themes, Pagefind search and anchors). `make preview` serves the built site for a manual look at the search.
 - Theme: `src/styles/theme.css` imports Tailwind and, later, the `@domestik-io/tokens` theme. It is wired into Starlight through `customCss` in `astro.config.ts`. The `--sl-*` variables map to the tokens there and nowhere else.
 - Remark plugins live in `src/plugins/` (one file per responsibility). They resolve `.mdx` links and content macros.
 - `.astro` markup is linted by `eslint-plugin-astro` and the Tailwind class rules, with `astro-eslint-parser`. Prettier uses `prettier-plugin-astro`.

@@ -113,6 +113,7 @@
     border-inline-start: 2px solid var(--color-outline-variant);
     border-radius: 0;
     color: var(--color-on-surface-variant);
+    padding-block: var(--spacing-sm);
   }
 
   .right-sidebar starlight-toc a[aria-current="true"] {

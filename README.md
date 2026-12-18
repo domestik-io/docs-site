@@ -17,15 +17,20 @@ make dev
 
 Le site est alors disponible sur <http://localhost:4321> (page d'accueil : <http://localhost:4321/fr/>).
 
-| Cible           | Effet                                                                                           |
-| --------------- | ----------------------------------------------------------------------------------------------- |
-| `make install`  | Installe les dépendances dans le volume Docker (`pnpm install --frozen-lockfile`).              |
-| `make dev`      | Démarre le serveur de développement en arrière-plan, avec rechargement à chaud.                 |
-| `make dev-logs` | Suit les logs du serveur.                                                                       |
-| `make dev-down` | Arrête le serveur (les volumes sont conservés).                                                 |
-| `make check`    | Lance build, lint, format, stylelint, typecheck, knip et tests dans le conteneur (comme la CI). |
+| Cible           | Effet                                                                                                                                           |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `make install`  | Installe les dépendances dans le volume Docker (`pnpm install --frozen-lockfile`).                                                              |
+| `make dev`      | Démarre le serveur de développement en arrière-plan, avec rechargement à chaud.                                                                 |
+| `make dev-logs` | Suit les logs du serveur.                                                                                                                       |
+| `make dev-down` | Arrête le serveur (les volumes sont conservés).                                                                                                 |
+| `make preview`  | Construit le site et le sert tel quel sur le port 4321 (la recherche ne marche qu'ici).                                                         |
+| `make check`    | Lance build, lint, format, stylelint, typecheck, knip, tests et tests de bout en bout (axe, recherche, ancres) dans le conteneur (comme la CI). |
 
 Si `docs-content` est vide, lancer `git submodule update --init`.
+
+### Tester la recherche
+
+La recherche (Pagefind) n'existe que dans un site construit : `make dev` ne l'a pas. `make preview` construit le site et le sert sur <http://localhost:4321>. Le serveur de développement doit être arrêté avant (`make dev-down`), car les deux utilisent le port 4321.
 
 ### Éditer le contenu en direct
 

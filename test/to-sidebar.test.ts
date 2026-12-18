@@ -3,7 +3,7 @@ import { domainMenus } from "../src/sidebar/menus";
 import { toSidebar } from "../src/sidebar/to-sidebar";
 
 describe("toSidebar", () => {
-  const [group] = toSidebar("fr", domainMenus);
+  const [group] = toSidebar(domainMenus);
   const items: unknown[] =
     typeof group === "object" && "items" in group ? group.items : [];
 
@@ -31,7 +31,7 @@ describe("toSidebar", () => {
   it("ends with the changelog link", () => {
     expect(items.at(-1)).toEqual({
       label: "Nouveautés",
-      link: "/fr/ci/changelog/",
+      link: "/ci/changelog/",
     });
   });
 });

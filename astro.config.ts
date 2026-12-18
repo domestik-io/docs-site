@@ -31,7 +31,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "Domestik",
-      sidebar: toSidebar("fr", domainMenus),
+      sidebar: toSidebar(domainMenus),
       customCss: ["./src/styles/theme.css"],
       components: {
         Header: "./src/components/Header.astro",

@@ -13,16 +13,16 @@ function toItem(prefix: string, { label, slug, items }: Menu): SidebarItem {
     : { label, slug: slug === "index" ? prefix : path };
 }
 
-/** One sidebar group per domain, ending with a link to its changelog. */
-export function toSidebar(
-  locale: "fr",
-  menus: readonly DomainMenu[],
-): SidebarItem[] {
+/**
+ * One sidebar group per domain, ending with a link to its changelog. Starlight prefixes the
+ * locale to a `link` as it does to a slug, so the link has no locale.
+ */
+export function toSidebar(menus: readonly DomainMenu[]): SidebarItem[] {
   return menus.map(({ domain, menu }) => ({
     label: menu.label,
     items: [
       ...(menu.items ?? []).map((item) => toItem(domain, item)),
-      { label: "Nouveautés", link: `/${locale}/${domain}/changelog/` },
+      { label: "Nouveautés", link: `/${domain}/changelog/` },
     ],
   }));
 }

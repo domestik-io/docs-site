@@ -1,4 +1,4 @@
-.PHONY: help install dev dev-logs dev-down check-content check check-in-container
+.PHONY: help install dev dev-logs dev-down preview check-content check check-in-container
 
 CONTENT_DIR := $(if $(DOCS_CONTENT_DIR),$(DOCS_CONTENT_DIR),docs-content)
 
@@ -21,6 +21,11 @@ dev-logs: ## Follow the dev server logs
 dev-down: ## Stop the dev server (volumes are kept)
 	docker compose down
 
+preview: check-content ## Build the site and serve it (Pagefind search works only here)
+	@test -z "$$(docker compose ps --status running -q dev)" || { echo "The dev server is running on port 4321: stop it first with make dev-down."; exit 1; }
+	@echo "Site : http://localhost:4321"
+	docker compose run --rm --service-ports dev sh -c "pnpm build && pnpm exec astro preview --host 0.0.0.0 --port 4321"
+
 check: check-content ## Run build, lint, format, typecheck, knip and tests in the container (same as CI)
 	docker compose run --rm dev make check-in-container
 
@@ -33,3 +38,4 @@ check-in-container:
 	pnpm typecheck
 	pnpm knip
 	pnpm test
+	pnpm test:e2e

@@ -29,6 +29,8 @@ async function drawOne(
   try {
     const { svg } = await mermaid.render(id, source);
     node.innerHTML = svg;
+    // The figure (`pre`) carries the name and the source is in the `details`: the drawing adds nothing.
+    node.querySelector("svg")?.setAttribute("aria-hidden", "true");
     node.setAttribute(drawnAttribute, "true");
     if (message) {
       message.hidden = true;

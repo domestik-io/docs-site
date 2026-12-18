@@ -15,6 +15,7 @@ interface FakeDiagram {
   innerHTML: string;
   textContent: string;
   attributes: Map<string, string>;
+  svgAttributes: Map<string, string>;
   message: { hidden: boolean };
   block: { dataset: { rendered?: string } };
 }
@@ -27,6 +28,7 @@ function diagram(source: string): FakeDiagram {
     innerHTML: "",
     textContent: source,
     attributes: new Map(),
+    svgAttributes: new Map(),
     message,
     block,
   };
@@ -54,6 +56,14 @@ function asNode(fake: FakeDiagram) {
     removeAttribute: (name: string) => {
       fake.attributes.delete(name);
     },
+    querySelector: (selector: string) =>
+      selector === "svg" && fake.innerHTML.startsWith("<svg")
+        ? {
+            setAttribute: (name: string, value: string) => {
+              fake.svgAttributes.set(name, value);
+            },
+          }
+        : null,
     closest: () => ({
       dataset: fake.block.dataset,
       querySelector: () => fake.message,
@@ -113,6 +123,7 @@ describe("renderMermaid", () => {
 
     expect(good.innerHTML).toBe("<svg>flowchart LR\n  A --> B</svg>");
     expect(good.attributes.get("data-processed")).toBe("true");
+    expect(good.svgAttributes.get("aria-hidden")).toBe("true");
     expect(good.message.hidden).toBe(true);
     expect(bad.textContent).toBe("flowchart LR\n  INVALID");
     expect(bad.attributes.get("data-processed")).toBeUndefined();
