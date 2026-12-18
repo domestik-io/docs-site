@@ -138,33 +138,43 @@ test("the diagrams are drawn again in the new theme after a click", async ({
     .not.toBe(before);
 });
 
-test("no flash: with dark stored, the first frame is dark with the dark icon", async ({
+test("no flash: with dark stored, every frame drawn with the toggle is dark with the dark icon", async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.addInitScript(() => {
     localStorage.setItem("starlight-theme", "dark");
-    document.addEventListener("DOMContentLoaded", () => {
+    const frames: unknown[] = [];
+    Object.assign(window, { frames });
+    // Every frame until the page has loaded: a fix applied late by a module would show up here.
+    const record = () => {
       const icon = (name: string) =>
         document.querySelector(`theme-toggle [data-icon="${name}"]`);
-      Object.assign(window, {
-        firstFrame: {
+      if (icon("dark")) {
+        frames.push({
           theme: document.documentElement.dataset.theme,
           mode: document.documentElement.dataset.themeMode,
-          darkIcon: icon("dark")?.checkVisibility() ?? null,
-          autoIcon: icon("auto")?.checkVisibility() ?? null,
-        },
-      });
-    });
+          darkIcon: icon("dark")?.checkVisibility(),
+          autoIcon: icon("auto")?.checkVisibility(),
+        });
+      }
+      if (document.readyState !== "complete") {
+        requestAnimationFrame(record);
+      }
+    };
+    requestAnimationFrame(record);
   });
   await page.goto("/fr/ci/");
-  const first = await page.evaluate(
-    () => (window as unknown as { firstFrame: unknown }).firstFrame,
+  const frames = await page.evaluate(
+    () => (window as unknown as { frames: unknown[] }).frames,
   );
-  expect(first).toEqual({
-    theme: "dark",
-    mode: "dark",
-    darkIcon: true,
-    autoIcon: false,
-  });
+  expect(frames.length).toBeGreaterThan(0);
+  for (const frame of frames) {
+    expect(frame).toEqual({
+      theme: "dark",
+      mode: "dark",
+      darkIcon: true,
+      autoIcon: false,
+    });
+  }
 });

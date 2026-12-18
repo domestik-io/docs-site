@@ -128,19 +128,21 @@ test.describe("a table wider than the column", () => {
   test("a box that fits has no tabindex at 1440px", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/fr/ci/reference/flow-gitflow/");
-    const fitting = page
-      .locator(".table-scroll")
-      .filter({ hasNot: page.locator("[tabindex]") });
+    // On the box itself, not on its descendants.
     await expect
       .poll(() =>
-        page
-          .locator(".table-scroll")
-          .evaluateAll(
-            (boxes) =>
-              boxes.filter((box) => box.scrollWidth <= box.clientWidth).length,
-          ),
+        page.locator(".table-scroll").evaluateAll((boxes) => {
+          const fitting = boxes.filter(
+            (box) => box.scrollWidth <= box.clientWidth,
+          );
+          return {
+            some: fitting.length > 0,
+            noneFocusable: fitting.every(
+              (box) => !box.hasAttribute("tabindex"),
+            ),
+          };
+        }),
       )
-      .toBeGreaterThan(0);
-    await expect(fitting.first()).not.toHaveAttribute("tabindex", /.*/);
+      .toEqual({ some: true, noneFocusable: true });
   });
 });
