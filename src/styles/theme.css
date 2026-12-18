@@ -84,16 +84,62 @@
 
 /* What the mapping above cannot reach: Starlight's own markup, adjusted to the Figma screens. */
 @layer components {
-  /* Starlight marks the current page with a solid fill: the charter wants the soft container. */
-  .sidebar-content a[aria-current="page"] {
-    background-color: var(--docs-accent-container);
-    color: var(--docs-on-accent-container);
-    border-radius: var(--radius-md);
+  /* Sidebar, as the Figma « Docs / Élément de navigation »: flat list, no tree rules, 36px rows
+     (8px padding around a 20px line), 4px apart. */
+  .sidebar-content {
+    padding-top: var(--spacing-xl);
+  }
+
+  .sidebar-content ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  .sidebar-content details > ul {
+    margin-top: var(--spacing-xs);
+  }
+
+  .sidebar-content li {
+    border-inline-start-width: 0;
+    margin-inline-start: 0;
+    padding-inline-start: 0;
+  }
+
+  /* Section: the label-lg size with the semibold weight of the mockup (no text style has both). */
+  .sidebar-content summary {
+    font-size: var(--text-label-lg);
+    line-height: var(--text-label-lg--line-height);
+    padding: var(--spacing-sm);
   }
 
   .sidebar-content summary .large {
+    color: var(--color-on-surface);
     font-size: var(--text-label-lg);
-    font-weight: var(--text-label-lg--font-weight);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--text-label-lg--line-height);
+  }
+
+  /* A group inside a section lines up with the links around it. */
+  .sidebar-content details details > summary {
+    padding-inline: var(--spacing-lg) var(--spacing-sm);
+  }
+
+  /* Link: body-sm, 8px by 16px. */
+  .sidebar-content a {
+    border-radius: var(--radius-md);
+    color: var(--color-on-surface-variant);
+    font-size: var(--text-body-sm);
+    font-weight: var(--text-body-sm--font-weight);
+    line-height: var(--text-body-sm--line-height);
+    padding: var(--spacing-sm) var(--spacing-lg);
+  }
+
+  /* Current page: the soft container, same weight as the other links. */
+  .sidebar-content a[aria-current="page"] {
+    background-color: var(--docs-accent-container);
+    color: var(--docs-on-accent-container);
+    font-weight: var(--text-body-sm--font-weight);
   }
 
   /* No rule between the title block and the article. */
