@@ -176,8 +176,9 @@
 
   theme-toggle[data-mode="auto"] [data-icon="auto"],
   theme-toggle[data-mode="light"] [data-icon="light"],
+  /* Flex, not block: an inline SVG sits on the text baseline of a 28px line box, 4px too high. */
   theme-toggle[data-mode="dark"] [data-icon="dark"] {
-    display: block;
+    display: flex;
   }
 
   /* No rule between the title block and the article. */

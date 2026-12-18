@@ -79,3 +79,25 @@ for (const scheme of ["light", "dark"] as const) {
     expect(violations.map(({ id }) => id)).toEqual([]);
   });
 }
+
+test("the icon is centered in the toggle in every mode", async ({ page }) => {
+  await page.goto("/fr/ci/");
+  for (let step = 0; step < 3; step += 1) {
+    const offsets = await toggle(page).evaluate((button) => {
+      const box = button.getBoundingClientRect();
+      const icon = [...button.querySelectorAll("svg")].find(
+        (svg) => svg.getBoundingClientRect().width > 0,
+      );
+      if (!icon) return null;
+      const rect = icon.getBoundingClientRect();
+      return {
+        horizontal: rect.left - box.left - (box.right - rect.right),
+        vertical: rect.top - box.top - (box.bottom - rect.bottom),
+      };
+    });
+    expect(offsets).not.toBeNull();
+    expect(Math.abs(offsets?.horizontal ?? 99)).toBeLessThanOrEqual(1);
+    expect(Math.abs(offsets?.vertical ?? 99)).toBeLessThanOrEqual(1);
+    await toggle(page).click();
+  }
+});
