@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { compile } from "@mdx-js/mdx";
 import { describe, expect, it } from "vitest";
 import { contentRemarkPlugins } from "../src/remark/chain";
@@ -28,5 +29,16 @@ describe("a page with a macro, through the real remark chain", () => {
   it("does not import Macro in a page that does not call it", async () => {
     const code = await compilePage("Du texte.\n");
     expect(code).not.toContain("Macro");
+  });
+
+  it("renders the attention-secrets macro as a caution callout", async () => {
+    const macro = readFileSync(
+      "docs-content/macros/attention-secrets.mdx",
+      "utf8",
+    );
+    const code = await compilePage(macro);
+    expect(code).toContain("callout callout--caution");
+    expect(code).toContain('role: "note"');
+    expect(code).toContain("Attention");
   });
 });

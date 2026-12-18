@@ -44,4 +44,30 @@ describe("remarkCallouts", () => {
     const other = await render("> **Notes** diverses.\n");
     expect(other).not.toContain("callout");
   });
+
+  it("does not match a keyword that is an inherited object key", async () => {
+    for (const word of ["constructor", "toString", "__proto__"]) {
+      const html = await render(`> **${word}** Du texte.\n`);
+      expect(html).not.toContain("callout");
+    }
+  });
+
+  it("keeps every paragraph of a multi-paragraph callout, icon first", async () => {
+    const html = await render(
+      "> **Attention** Premier.\n>\n> Deuxième.\n>\n> Troisième.\n",
+    );
+    expect(html.match(/callout--caution/g)).toHaveLength(1);
+    expect(html.match(/<svg/g)).toHaveLength(1);
+    expect(html.indexOf("<svg")).toBeLessThan(html.indexOf("Premier"));
+    expect(html.match(/<p>/g)).toHaveLength(3);
+  });
+
+  it("does not turn a quote inside a callout into another callout", async () => {
+    const html = await render(
+      "> **Note** Dehors.\n>\n> > **Attention** Dedans.\n",
+    );
+    expect(html.match(/<blockquote/g)).toHaveLength(2);
+    expect(html.match(/callout--/g)).toHaveLength(1);
+    expect(html).toContain("callout--note");
+  });
 });

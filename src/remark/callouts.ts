@@ -1,12 +1,17 @@
 import type { Blockquote, Root } from "mdast";
-import { visit } from "unist-util-visit";
+import { SKIP, visit } from "unist-util-visit";
 
 type Kind = "note" | "caution";
 
 // The bold keyword of the author guide, and the icon of its Figma alert.
-const kinds: Record<string, Kind> = { Note: "note", Attention: "caution" };
+const kinds = new Map<string, Kind>([
+  ["Note", "note"],
+  ["Attention", "caution"],
+]);
 
-// Material "info" and "warning" outlines, 24 by 24 (the size comes from the CSS tokens).
+// Material Icons "info_outline" (note) and "warning_amber" (caution), 24 by 24, Apache-2.0:
+// https://github.com/google/material-design-icons (https://fonts.google.com/icons). The size
+// comes from the CSS tokens, not from the drawing.
 const iconPaths: Record<Kind, string> = {
   note: "M11 7h2v2h-2V7Zm0 4h2v6h-2v-6Zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8Z",
   caution:
@@ -24,7 +29,7 @@ function keyword(node: Blockquote): Kind | undefined {
   }
   const [text] = strong.children;
   return strong.children.length === 1 && text?.type === "text"
-    ? kinds[text.value]
+    ? kinds.get(text.value)
     : undefined;
 }
 
@@ -72,6 +77,8 @@ export function remarkCallouts() {
         },
       };
       node.children.unshift(iconNode(kind));
+      // A quote inside a callout stays a quote.
+      return SKIP;
     });
   };
 }

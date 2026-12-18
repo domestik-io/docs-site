@@ -20,6 +20,8 @@ export async function waitForDiagrams(page: Page): Promise<void> {
 
 /** Waits until Expressive Code's script has made every scrollable code block focusable. */
 export async function waitForCodeBlocks(page: Page): Promise<void> {
+  // The web fonts change the width of the lines: measure the overflow after they load.
+  await page.evaluate(() => document.fonts.ready);
   await page.waitForFunction(() => {
     const blocks = [...document.querySelectorAll(".expressive-code pre")];
     return blocks.every(
