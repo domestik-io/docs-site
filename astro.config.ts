@@ -7,6 +7,7 @@ import { pageIndex } from "./src/content/page-index";
 import { contentRemarkPlugins } from "./src/remark/chain";
 import { checkCoverage } from "./src/sidebar/check-coverage";
 import { domainMenus } from "./src/sidebar/menus";
+import { earlyScript } from "./src/scripts/theme-toggle";
 import { toSidebar } from "./src/sidebar/to-sidebar";
 
 const contentRoot = "./docs-content";
@@ -27,6 +28,7 @@ export default defineConfig({
       title: "Domestik",
       sidebar: toSidebar(domainMenus),
       customCss: ["./src/styles/theme.css"],
+      head: [{ tag: "script", content: earlyScript() }],
       components: {
         Header: "./src/components/Header.astro",
         MarkdownContent: "./src/components/MarkdownContent.astro",

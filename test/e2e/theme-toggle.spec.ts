@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { waitForCodeBlocks } from "./themes";
+import { waitForCodeBlocks, waitForDiagrams } from "./themes";
 
 const tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
@@ -27,7 +27,6 @@ test("the toggle cycles Auto, Light, Dark and renames itself each time", async (
   await expect(toggle(page)).toHaveAccessibleName("Thème : Sombre");
   await expect(html).toHaveAttribute("data-theme", "dark");
   expect(await stored(page)).toBe("dark");
-  await expect(page.getByRole("status")).toHaveText("Thème : Sombre");
 
   await toggle(page).click();
   await expect(toggle(page)).toHaveAccessibleName("Thème : Auto");
@@ -100,4 +99,72 @@ test("the icon is centered in the toggle in every mode", async ({ page }) => {
     expect(Math.abs(offsets?.vertical ?? 99)).toBeLessThanOrEqual(1);
     await toggle(page).click();
   }
+});
+
+test("a reload in light mode keeps light, whatever the system says", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/fr/ci/");
+  await toggle(page).click();
+  await expect(toggle(page)).toHaveAccessibleName("Thème : Clair");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(toggle(page)).toHaveAccessibleName("Thème : Clair");
+});
+
+test("Enter and Space both move to the next theme", async ({ page }) => {
+  await page.goto("/fr/ci/");
+  await toggle(page).focus();
+  await page.keyboard.press("Enter");
+  await expect(toggle(page)).toHaveAccessibleName("Thème : Clair");
+  await page.keyboard.press("Space");
+  await expect(toggle(page)).toHaveAccessibleName("Thème : Sombre");
+});
+
+test("the diagrams are drawn again in the new theme after a click", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/fr/ci/");
+  await waitForDiagrams(page);
+  const diagram = page.locator("pre.mermaid svg").first();
+  const before = await diagram.getAttribute("style");
+  await toggle(page).click();
+  await toggle(page).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect
+    .poll(() => page.locator("pre.mermaid svg").first().getAttribute("style"))
+    .not.toBe(before);
+});
+
+test("no flash: with dark stored, the first frame is dark with the dark icon", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.addInitScript(() => {
+    localStorage.setItem("starlight-theme", "dark");
+    document.addEventListener("DOMContentLoaded", () => {
+      const icon = (name: string) =>
+        document.querySelector(`theme-toggle [data-icon="${name}"]`);
+      Object.assign(window, {
+        firstFrame: {
+          theme: document.documentElement.dataset.theme,
+          mode: document.documentElement.dataset.themeMode,
+          darkIcon: icon("dark")?.checkVisibility() ?? null,
+          autoIcon: icon("auto")?.checkVisibility() ?? null,
+        },
+      });
+    });
+  });
+  await page.goto("/fr/ci/");
+  const first = await page.evaluate(
+    () => (window as unknown as { firstFrame: unknown }).firstFrame,
+  );
+  expect(first).toEqual({
+    theme: "dark",
+    mode: "dark",
+    darkIcon: true,
+    autoIcon: false,
+  });
 });

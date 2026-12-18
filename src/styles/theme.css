@@ -167,17 +167,18 @@
     line-height: var(--text-title-md--line-height);
   }
 
-  /* Theme toggle: one icon per mode, the one of the current mode only. */
-  theme-toggle [data-icon="auto"],
-  theme-toggle [data-icon="light"],
-  theme-toggle [data-icon="dark"] {
+  /* Theme toggle: the icon of the current mode only (the mode is on <html>, set before the first
+     paint). Flex, not block: an inline SVG sits on the text baseline of a 28px line box, 4px too
+     high. */
+  theme-toggle [data-icon] {
     display: none;
   }
 
-  theme-toggle[data-mode="auto"] [data-icon="auto"],
-  theme-toggle[data-mode="light"] [data-icon="light"],
-  /* Flex, not block: an inline SVG sits on the text baseline of a 28px line box, 4px too high. */
-  theme-toggle[data-mode="dark"] [data-icon="dark"] {
+  :root:not([data-theme-mode="light"], [data-theme-mode="dark"])
+    theme-toggle
+    [data-icon="auto"],
+  :root[data-theme-mode="light"] theme-toggle [data-icon="light"],
+  :root[data-theme-mode="dark"] theme-toggle [data-icon="dark"] {
     display: flex;
   }
 
