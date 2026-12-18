@@ -169,25 +169,56 @@
     font-size: var(--text-mono-sm);
   }
 
-  /* Mermaid diagrams: drawn at natural size, a wide one scrolls inside its block. */
+  /* Mermaid diagrams: the source as text until the script draws it, then the drawing at natural
+     size, which scrolls inside its block when it is wide. */
   .sl-markdown-content pre.mermaid {
     background-color: var(--color-surface);
     border: 1px solid var(--color-outline-variant);
     border-radius: var(--radius-md);
     color: var(--color-on-surface);
-    font-family: var(--font-sans);
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-md);
     overflow-x: auto;
     padding: var(--spacing-lg);
-    text-align: center;
+    text-align: start;
     white-space: pre-wrap;
   }
 
+  .sl-markdown-content pre.mermaid:focus-visible {
+    outline: 2px solid var(--color-on-surface);
+    outline-offset: 2px;
+  }
+
   .sl-markdown-content pre.mermaid[data-processed] {
+    font-family: var(--font-sans);
+    text-align: center;
     white-space: normal;
   }
 
   .sl-markdown-content pre.mermaid svg {
     max-width: none;
+  }
+
+  .sl-markdown-content .mermaid-error {
+    background-color: var(--color-error-container);
+    border-radius: var(--radius-md);
+    color: var(--color-on-error-container);
+    font-size: var(--text-body-sm);
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+
+  .sl-markdown-content .mermaid-error[hidden] {
+    display: none;
+  }
+
+  .sl-markdown-content .mermaid-source {
+    font-size: var(--text-body-sm);
+    margin-top: var(--spacing-md);
+  }
+
+  /* Without the script there is no drawing: the source above is enough. */
+  .sl-markdown-content .mermaid-block:not([data-rendered]) .mermaid-source {
+    display: none;
   }
 
   /* Warning: the warning container, with the text color made for it, and no side bar. */

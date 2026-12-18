@@ -21,7 +21,9 @@ describe("remarkMermaidBlocks", () => {
     );
     expect(html).toContain(">flowchart LR\n  A --> B</pre>");
     expect(html).toContain('tabindex="0"');
-    expect(html).not.toContain("<code");
+    expect(html).toContain('role="figure"');
+    expect(html).toContain('aria-label="Diagramme Mermaid (flowchart)"');
+    expect(html).toContain("<summary>Source du diagramme</summary>");
   });
 
   it("keeps other code fences for Expressive Code", async () => {

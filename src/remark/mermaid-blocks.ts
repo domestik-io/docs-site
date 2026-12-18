@@ -1,12 +1,43 @@
 import type { Code, Paragraph, Root } from "mdast";
 import { visit } from "unist-util-visit";
 
+interface Hast {
+  type: "element" | "text";
+  tagName?: string;
+  properties?: Record<string, unknown>;
+  children?: Hast[];
+  value?: string;
+}
+
+function element(
+  tagName: string,
+  properties: Record<string, unknown>,
+  ...children: Hast[]
+): Hast {
+  return { type: "element", tagName, properties, children };
+}
+
+function text(value: string): Hast {
+  return { type: "text", value };
+}
+
+/** "Diagramme Mermaid (flowchart)": the diagram type is the first word of the source. */
+function label(source: string): string {
+  const type = /^\s*([A-Za-z][\w-]*)/.exec(source)?.[1];
+  return type === undefined
+    ? "Diagramme Mermaid"
+    : `Diagramme Mermaid (${type})`;
+}
+
 /**
- * Turns a mermaid fence into `<pre class="mermaid" data-source="…">source</pre>`, `data-source` holding
- * the percent-encoded source.
+ * Turns a mermaid fence into a block:
+ * - `pre.mermaid`, a named and focusable figure holding the source as text (shown as is
+ *   without JavaScript) and percent-encoded in `data-source`, which the browser script draws;
+ * - a message, shown only if the diagram is invalid;
+ * - `details` with the source, for assistive tech and readers, since the drawing replaces
+ *   the text of the `pre` (shown only once the script has run).
  * It runs on the Markdown tree, before Expressive Code reads the `code` elements, which
- * therefore never see a diagram. The source stays in the page as text (no script, no
- * diagram) and in `data-source`, which the browser script renders again on a theme change.
+ * therefore never see a diagram.
  */
 export function remarkMermaidBlocks() {
   return (tree: Root): void => {
@@ -22,14 +53,35 @@ export function remarkMermaidBlocks() {
         type: "paragraph",
         children: [],
         data: {
-          hName: "pre",
-          hProperties: {
-            className: ["mermaid"],
-            dataSource: encodeURIComponent(node.value),
-            // A diagram wider than its block scrolls: the keyboard must reach it.
-            tabIndex: 0,
-          },
-          hChildren: [{ type: "text", value: node.value }],
+          hName: "div",
+          hProperties: { className: ["mermaid-block"] },
+          hChildren: [
+            element(
+              "p",
+              { className: ["mermaid-error"], hidden: true },
+              text(
+                "Ce diagramme n'a pas pu être affiché : sa source est conservée ci-dessous.",
+              ),
+            ),
+            element(
+              "pre",
+              {
+                className: ["mermaid"],
+                dataSource: encodeURIComponent(node.value),
+                role: "figure",
+                ariaLabel: label(node.value),
+                // A diagram wider than its block scrolls: the keyboard must reach it.
+                tabIndex: 0,
+              },
+              text(node.value),
+            ),
+            element(
+              "details",
+              { className: ["mermaid-source"] },
+              element("summary", {}, text("Source du diagramme")),
+              element("pre", {}, element("code", {}, text(node.value))),
+            ),
+          ],
         },
       };
       parent.children[index] = diagram;
