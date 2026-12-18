@@ -255,10 +255,15 @@
 
   /* Tables: bordered and rounded, header row on the container surface (label-md), cells on the
      lowest one (body-sm). */
-  .sl-markdown-content table {
+  .table-scroll {
     border: 1px solid var(--color-outline-variant);
-    border-collapse: separate;
     border-radius: var(--radius-md);
+    overflow-x: auto;
+  }
+
+  /* A table never gets narrower than its longest word: it scrolls in its box instead. */
+  .sl-markdown-content table {
+    border-collapse: separate;
     border-spacing: 0;
     display: table;
     font-size: var(--text-body-sm);
@@ -270,7 +275,7 @@
     background-color: var(--color-surface-container-low);
     border-bottom: 1px solid var(--color-outline-variant);
     border-top-width: 0;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     padding: var(--spacing-md) var(--spacing-lg);
   }
 
@@ -286,23 +291,6 @@
     letter-spacing: var(--text-label-md--letter-spacing);
     line-height: var(--text-label-md--line-height);
     padding: var(--spacing-sm) var(--spacing-lg);
-  }
-
-  /* The cell backgrounds follow the rounded corners of the table. */
-  .sl-markdown-content thead tr:first-child th:first-child {
-    border-start-start-radius: var(--radius-md);
-  }
-
-  .sl-markdown-content thead tr:first-child th:last-child {
-    border-start-end-radius: var(--radius-md);
-  }
-
-  .sl-markdown-content tbody tr:last-child td:first-child {
-    border-end-start-radius: var(--radius-md);
-  }
-
-  .sl-markdown-content tbody tr:last-child td:last-child {
-    border-end-end-radius: var(--radius-md);
   }
 
   .sl-markdown-content td code {
