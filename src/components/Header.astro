@@ -9,7 +9,10 @@ import SiteTitle from "./SiteTitle.astro";
   <SiteTitle />
   <div class="flex items-center gap-lg">
     <Search />
-    <ThemeSelect />
-    <LanguageSelect />
+    <!-- The mobile menu already carries the theme and language selectors. -->
+    <div class="hidden items-center gap-lg md:flex">
+      <ThemeSelect />
+      <LanguageSelect />
+    </div>
   </div>
 </div>
