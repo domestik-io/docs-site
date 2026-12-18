@@ -66,7 +66,7 @@
     );
     --sl-font: var(--font-sans);
     --sl-font-mono: var(--font-mono);
-    --sl-text-body: var(--text-body-md);
+    --sl-text-body: var(--text-body-lg);
     --sl-text-body-sm: var(--text-body-sm);
     --sl-text-xs: var(--text-label-md);
     --sl-text-code: var(--text-mono-md);
@@ -78,6 +78,7 @@
     --sl-text-h5: var(--text-body-md);
     --sl-sidebar-width: var(--container-sidebar-width);
     --sl-content-pad-x: var(--spacing-3xl);
+    --sl-content-gap-y: var(--spacing-prose-gap);
     --sl-nav-pad-x: var(--spacing-xl);
     --sl-nav-pad-y: var(--spacing-md);
 
@@ -85,6 +86,13 @@
     --sl-nav-height: calc(
       var(--spacing-target-min) + 2 * var(--spacing-md) + 1px
     );
+  }
+
+  /* The article margins of the mockup, where the screen is wide enough for them. */
+  @variant md {
+    :root {
+      --sl-content-pad-x: var(--spacing-4xl);
+    }
   }
 }
 
@@ -148,11 +156,11 @@
     font-weight: var(--text-body-sm--font-weight);
   }
 
-  /* Page content: body-md text, headings with the full style of their level. */
+  /* Page content: body-lg text, headings with the full style of their level. */
   .sl-markdown-content {
-    font-size: var(--text-body-md);
-    letter-spacing: var(--text-body-md--letter-spacing);
-    line-height: var(--text-body-md--line-height);
+    font-size: var(--text-body-lg);
+    letter-spacing: var(--text-body-lg--letter-spacing);
+    line-height: var(--text-body-lg--line-height);
   }
 
   .sl-markdown-content h2 {
@@ -180,6 +188,20 @@
   :root[data-theme-mode="light"] theme-toggle [data-icon="light"],
   :root[data-theme-mode="dark"] theme-toggle [data-icon="dark"] {
     display: flex;
+  }
+
+  /* The top of the article and of the table of contents sit 40px under the bar, the bottom of
+     the article 64px above the page end. */
+  .content-panel:first-child {
+    padding-top: var(--spacing-page-top);
+  }
+
+  .content-panel:last-child {
+    padding-bottom: var(--spacing-4xl);
+  }
+
+  .right-sidebar-panel {
+    padding-top: var(--spacing-page-top);
   }
 
   /* No rule between the title block and the article. */
@@ -225,6 +247,7 @@
   .pagination-links .link-title {
     color: var(--color-on-surface);
     display: block;
+    margin-top: var(--spacing-2xs);
     font-size: var(--text-label-lg);
     font-weight: var(--text-label-lg--font-weight);
     letter-spacing: var(--text-label-lg--letter-spacing);
@@ -440,10 +463,22 @@
 
   /* stylelint-enable selector-class-pattern */
 
+  header img {
+    block-size: var(--spacing-icon-lg);
+    inline-size: var(--spacing-icon-lg);
+  }
+
   /* Header: the search field and its shortcut, as the Figma top bar. */
   button[data-open-modal] {
     border-radius: var(--radius-md);
     padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  /* Fixed width of the mockup where the field shows its label (below, it takes its content). */
+  @variant lg {
+    button[data-open-modal] {
+      inline-size: var(--container-search-width);
+    }
   }
 
   button[data-open-modal] > span {
@@ -454,6 +489,7 @@
   button[data-open-modal] > kbd {
     background-color: var(--color-surface-container);
     border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-xs);
     font-family: var(--font-mono);
     font-size: var(--text-mono-sm);
     line-height: var(--text-mono-sm--line-height);

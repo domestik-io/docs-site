@@ -14,6 +14,10 @@ const isHome = id === lang;
 const isDomainHome = domainMenus.some(
   ({ domain }) => id === `${lang}/${domain}`,
 );
+// A component page of the reference is titled by its own identifier (the title is the slug).
+const isComponent =
+  entry.data.tags.includes("reference") &&
+  id.split("/").at(-1) === entry.data.title;
 const groups = breadcrumbGroups(sidebar);
 const validation = entry.data.dates.validation;
 const updated = new Intl.DateTimeFormat(lang, {
@@ -22,7 +26,7 @@ const updated = new Intl.DateTimeFormat(lang, {
 }).format(validation);
 ---
 
-<div class="flex flex-col gap-md pt-2xl">
+<div class="flex flex-col gap-md">
   {groups && (
     <nav
       aria-label={t("domestik.breadcrumb.label")}
@@ -52,7 +56,9 @@ const updated = new Intl.DateTimeFormat(lang, {
         ? "text-brand-xl"
         : isDomainHome
           ? "text-brand-lg"
-          : "text-display-lg-mobile md:text-display-lg",
+          : isComponent
+            ? "font-mono text-mono-display"
+            : "text-display-lg-mobile md:text-display-lg",
     ]}
   >
     {entry.data.title}
