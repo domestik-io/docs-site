@@ -1,0 +1,507 @@
+@layer base, starlight, theme, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "@domestik-io/tokens/theme.css";
+@import "@domestik-io/assets/fonts.css";
+
+/* Starlight keeps its own variable names: each one points to a token, none has a value of its own. */
+@layer theme {
+  /* The accent follows primary in light (navy). In dark, primary is the brand yellow, which the
+     charter allows at most once per page (the logo): links and the current page stay neutral. */
+  :root[data-theme="dark"] {
+    --docs-accent: var(--color-on-surface);
+    --docs-on-accent: var(--color-surface);
+    --docs-accent-container: var(--color-surface-container-high);
+    --docs-on-accent-container: var(--color-on-surface);
+  }
+
+  :root {
+    --docs-accent: var(--color-primary);
+    --docs-on-accent: var(--color-on-primary);
+    --docs-accent-container: var(--color-primary-container);
+    --docs-on-accent-container: var(--color-on-primary-container);
+    --sl-color-white: var(--color-on-surface);
+    --sl-color-gray-1: var(--color-on-surface);
+    --sl-color-text: var(--color-on-surface);
+    --sl-color-gray-2: var(--color-on-surface-variant);
+    --sl-color-gray-3: var(--color-on-surface-variant);
+    --sl-color-gray-4: var(--color-outline);
+    --sl-color-gray-5: var(--color-outline-variant);
+    --sl-color-hairline: var(--color-outline-variant);
+    --sl-color-hairline-light: var(--color-outline-variant);
+    --sl-color-hairline-shade: var(--color-outline-variant);
+    --sl-color-gray-6: var(--color-surface-container);
+    --sl-color-gray-7: var(--color-surface-container);
+    --sl-color-bg-inline-code: var(--color-surface-container);
+    --sl-color-black: var(--color-surface);
+    --sl-color-bg: var(--color-surface);
+    --sl-color-bg-nav: var(--color-surface-container-low);
+    --sl-color-bg-sidebar: var(--color-surface-container-low);
+    --sl-color-accent-low: var(--docs-accent-container);
+    --sl-color-accent: var(--docs-accent);
+    --sl-color-text-accent: var(--docs-accent);
+    --sl-color-bg-accent: var(--docs-accent);
+    --sl-color-accent-high: var(--docs-on-accent-container);
+    --sl-color-text-invert: var(--docs-on-accent);
+    --sl-color-red-low: var(--color-error-container);
+    --sl-color-red: var(--color-error);
+    --sl-color-red-high: var(--color-on-error-container);
+    --sl-color-green-low: var(--color-success-container);
+    --sl-color-green: var(--color-success);
+    --sl-color-green-high: var(--color-on-success-container);
+    --sl-color-orange-low: var(--color-warning-container);
+    --sl-color-orange: var(--color-warning);
+    --sl-color-orange-high: var(--color-on-warning-container);
+    --sl-color-blue-low: var(--color-surface-container-high);
+    --sl-color-blue: var(--color-outline);
+    --sl-color-blue-high: var(--color-on-surface);
+    --sl-color-purple-low: var(--color-surface-container-high);
+    --sl-color-purple: var(--color-secondary);
+    --sl-color-purple-high: var(--color-on-surface);
+    --sl-color-backdrop-overlay: color-mix(
+      in srgb,
+      var(--color-brand-navy) 66%,
+      transparent
+    );
+    --sl-font: var(--font-sans);
+    --sl-font-mono: var(--font-mono);
+    --sl-text-body: var(--text-body-lg);
+    --sl-text-body-sm: var(--text-body-sm);
+    --sl-text-xs: var(--text-label-md);
+    --sl-text-code: var(--text-mono-md);
+    --sl-text-code-sm: var(--text-mono-sm);
+    --sl-text-h1: var(--text-display-lg);
+    --sl-text-h2: var(--text-headline-md);
+    --sl-text-h3: var(--text-title-md);
+    --sl-text-h4: var(--text-title-md);
+    --sl-text-h5: var(--text-body-md);
+    --sl-sidebar-width: var(--container-sidebar-width);
+    --sl-content-pad-x: var(--spacing-3xl);
+    --sl-content-gap-y: var(--spacing-prose-gap);
+    --sl-nav-pad-x: var(--spacing-xl);
+    --sl-nav-pad-y: var(--spacing-md);
+
+    /* The 44px target, the padding above and below it, and the 1px rule of the bar. */
+    --sl-nav-height: calc(
+      var(--spacing-target-min) + 2 * var(--spacing-md) + 1px
+    );
+  }
+
+  /* The article margins of the mockup, where the screen is wide enough for them. */
+  @variant md {
+    :root {
+      --sl-content-pad-x: var(--spacing-4xl);
+    }
+  }
+}
+
+/* What the mapping above cannot reach: Starlight's own markup, adjusted to the Figma screens. */
+@layer components {
+  /* Sidebar, as the Figma « Docs / Élément de navigation »: flat list, no tree rules, 36px rows
+     (8px padding around a 20px line), 4px apart. */
+  .sidebar-content {
+    padding-top: var(--spacing-xl);
+  }
+
+  .sidebar-content ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  .sidebar-content details > ul {
+    margin-top: var(--spacing-xs);
+  }
+
+  .sidebar-content li {
+    border-inline-start-width: 0;
+    margin-inline-start: 0;
+    padding-inline-start: 0;
+  }
+
+  /* Section: the label-lg size with the semibold weight of the mockup (no text style has both). */
+  .sidebar-content summary {
+    font-size: var(--text-label-lg);
+    line-height: var(--text-label-lg--line-height);
+    padding: var(--spacing-sm);
+  }
+
+  .sidebar-content summary .large {
+    color: var(--color-on-surface);
+    font-size: var(--text-label-lg);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--text-label-lg--line-height);
+  }
+
+  /* A group inside a section lines up with the links around it. */
+  .sidebar-content details details > summary {
+    padding-inline: var(--spacing-lg) var(--spacing-sm);
+  }
+
+  /* Link: body-sm, 8px by 16px. */
+  .sidebar-content a {
+    border-radius: var(--radius-md);
+    color: var(--color-on-surface-variant);
+    font-size: var(--text-body-sm);
+    font-weight: var(--text-body-sm--font-weight);
+    line-height: var(--text-body-sm--line-height);
+    padding: var(--spacing-sm) var(--spacing-lg);
+  }
+
+  /* Current page: the soft container, same weight as the other links. */
+  .sidebar-content a[aria-current="page"] {
+    background-color: var(--docs-accent-container);
+    color: var(--docs-on-accent-container);
+    font-weight: var(--text-body-sm--font-weight);
+  }
+
+  /* Page content: body-lg text, headings with the full style of their level. */
+  .sl-markdown-content {
+    font-size: var(--text-body-lg);
+    letter-spacing: var(--text-body-lg--letter-spacing);
+    line-height: var(--text-body-lg--line-height);
+  }
+
+  .sl-markdown-content h2 {
+    font-weight: var(--text-headline-md--font-weight);
+    letter-spacing: var(--text-headline-md--letter-spacing);
+    line-height: var(--text-headline-md--line-height);
+  }
+
+  .sl-markdown-content h3 {
+    font-weight: var(--text-title-md--font-weight);
+    letter-spacing: var(--text-title-md--letter-spacing);
+    line-height: var(--text-title-md--line-height);
+  }
+
+  /* Theme toggle: the icon of the current mode only (the mode is on <html>, set before the first
+     paint). Flex, not block: an inline SVG sits on the text baseline of a 28px line box, 4px too
+     high. */
+  theme-toggle [data-icon] {
+    display: none;
+  }
+
+  :root:not([data-theme-mode="light"], [data-theme-mode="dark"])
+    theme-toggle
+    [data-icon="auto"],
+  :root[data-theme-mode="light"] theme-toggle [data-icon="light"],
+  :root[data-theme-mode="dark"] theme-toggle [data-icon="dark"] {
+    display: flex;
+  }
+
+  /* The top of the article and of the table of contents sit 40px under the bar, the bottom of
+     the article 64px above the page end. */
+  .content-panel:first-child {
+    padding-top: var(--spacing-page-top);
+  }
+
+  .content-panel:last-child {
+    padding-bottom: var(--spacing-4xl);
+  }
+
+  .right-sidebar-panel {
+    padding-top: var(--spacing-page-top);
+  }
+
+  /* The breadcrumb list has no indent. */
+  ol[data-breadcrumb] {
+    padding: 0;
+  }
+
+  /* No rule between the title block and the article. */
+  .content-panel + .content-panel {
+    border-top-width: 0;
+  }
+
+  /* Previous and next pages: two equal columns, the next page stays on the right even alone;
+     a single column on a narrow screen. */
+  .pagination-links {
+    gap: var(--spacing-lg);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @variant sm {
+    .pagination-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pagination-links a[rel="next"] {
+      grid-column: 2;
+    }
+  }
+
+  /* Previous and next pages: two bordered cards, label above the title, no arrow. */
+  .pagination-links a {
+    background-color: var(--color-surface-container-low);
+    border-color: var(--color-outline-variant);
+    border-radius: var(--radius-md);
+    box-shadow: none;
+    color: var(--color-on-surface-variant);
+    font-size: var(--text-label-md);
+    font-weight: var(--text-label-md--font-weight);
+    letter-spacing: var(--text-label-md--letter-spacing);
+    line-height: var(--text-label-md--line-height);
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+
+  .pagination-links svg {
+    display: none;
+  }
+
+  .pagination-links .link-title {
+    color: var(--color-on-surface);
+    display: block;
+    margin-top: var(--spacing-2xs);
+    font-size: var(--text-label-lg);
+    font-weight: var(--text-label-lg--font-weight);
+    letter-spacing: var(--text-label-lg--letter-spacing);
+    line-height: var(--text-label-lg--line-height);
+  }
+
+  /* Table of contents: label-md title, body-sm entries 4px apart, a rule on the left and a
+     strong one on the current entry. */
+  .right-sidebar h2 {
+    font-size: var(--text-label-md);
+    font-weight: var(--text-label-md--font-weight);
+    letter-spacing: var(--text-label-md--letter-spacing);
+    line-height: var(--text-label-md--line-height);
+  }
+
+  .right-sidebar starlight-toc ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  .right-sidebar starlight-toc a {
+    --pad-inline: var(--spacing-md);
+
+    border-inline-start: 2px solid var(--color-outline-variant);
+    border-radius: 0;
+    color: var(--color-on-surface-variant);
+    font-size: var(--text-body-sm);
+    line-height: var(--text-body-sm--line-height);
+    padding-block: var(--spacing-xs);
+  }
+
+  .right-sidebar starlight-toc a[aria-current="true"] {
+    border-inline-start-color: var(--color-on-surface);
+    color: var(--color-on-surface);
+  }
+
+  .pagination-links a:hover {
+    border-color: var(--color-outline);
+  }
+
+  /* Code blocks: the Copy button is always visible, and readable on the light header band. */
+  .expressive-code .copy button {
+    opacity: 1;
+  }
+
+  /* stylelint-disable custom-property-pattern -- Expressive Code names its own variables in camelCase. */
+  .expressive-code .frame.has-title {
+    --ec-frm-inlBtnFg: var(--color-on-surface);
+    --ec-frm-inlBtnBg: var(--color-surface-container-low);
+    --ec-frm-inlBtnBgIdleOpa: 1;
+  }
+  /* stylelint-enable custom-property-pattern */
+
+  /* Tables: bordered and rounded, header row on the container surface (label-md), cells on the
+     lowest one (body-sm). */
+  .table-scroll {
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+  }
+
+  .table-scroll:focus-visible {
+    outline: 2px solid var(--color-on-surface);
+    outline-offset: 2px;
+  }
+
+  /* A table never gets narrower than its longest word: it scrolls in its box instead. */
+  .sl-markdown-content table {
+    border-collapse: separate;
+    border-spacing: 0;
+    display: table;
+    font-size: var(--text-body-sm);
+    line-height: var(--text-body-sm--line-height);
+    width: 100%;
+  }
+
+  .sl-markdown-content :is(th, td) {
+    background-color: var(--color-surface-container-low);
+    border-bottom: 1px solid var(--color-outline-variant);
+    border-top-width: 0;
+    overflow-wrap: break-word;
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+
+  .sl-markdown-content tr:last-child td {
+    border-bottom-width: 0;
+  }
+
+  .sl-markdown-content thead th {
+    background-color: var(--color-surface-container);
+    color: var(--color-on-surface-variant);
+    font-size: var(--text-label-md);
+    font-weight: var(--text-label-md--font-weight);
+    letter-spacing: var(--text-label-md--letter-spacing);
+    line-height: var(--text-label-md--line-height);
+    padding: var(--spacing-sm) var(--spacing-lg);
+  }
+
+  /* Inline code in a cell is never cut: the column takes its width and the table scrolls. */
+  .sl-markdown-content :is(th, td) code {
+    white-space: nowrap;
+  }
+
+  .sl-markdown-content td code {
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-sm);
+    line-height: var(--text-mono-sm--line-height);
+  }
+
+  /* Mermaid diagrams: the source as text until the script draws it, then the drawing at natural
+     size, which scrolls inside its block when it is wide. */
+  .sl-markdown-content pre.mermaid {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-md);
+    color: var(--color-on-surface);
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-md);
+    overflow-x: auto;
+    padding: var(--spacing-lg);
+    text-align: start;
+    white-space: pre-wrap;
+  }
+
+  .sl-markdown-content pre.mermaid:focus-visible {
+    outline: 2px solid var(--color-on-surface);
+    outline-offset: 2px;
+  }
+
+  .sl-markdown-content pre.mermaid[data-processed] {
+    font-family: var(--font-sans);
+    text-align: center;
+    white-space: normal;
+  }
+
+  .sl-markdown-content pre.mermaid svg {
+    max-width: none;
+  }
+
+  .sl-markdown-content .mermaid-error {
+    background-color: var(--color-error-container);
+    border-radius: var(--radius-md);
+    color: var(--color-on-error-container);
+    font-size: var(--text-body-sm);
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+
+  .sl-markdown-content .mermaid-error[hidden] {
+    display: none;
+  }
+
+  .sl-markdown-content .mermaid-source {
+    font-size: var(--text-body-sm);
+    margin-top: var(--spacing-md);
+  }
+
+  /* Without the script there is no drawing: the source above is enough. */
+  .sl-markdown-content .mermaid-block:not([data-rendered]) .mermaid-source {
+    display: none;
+  }
+
+  /* stylelint-disable selector-class-pattern -- the callout BEM classes. */
+
+  /* Alerts: the callouts of the author guide (blockquotes starting with **Note** or
+     **Attention**). A soft container with its own text color, a 1px rule on the note only, no side
+     bar; the icon sits in a first column, the paragraphs in the second. */
+  .callout {
+    border-inline-start-width: 0;
+    border-radius: var(--radius-md);
+    column-gap: var(--spacing-md);
+    display: grid;
+    font-size: var(--text-body-md);
+    grid-template-columns: auto 1fr;
+    line-height: var(--text-body-md--line-height);
+    padding: var(--spacing-lg);
+  }
+
+  .callout > * {
+    grid-column: 2;
+    margin-block: 0;
+  }
+
+  .callout > p + p {
+    margin-top: var(--spacing-md);
+  }
+
+  /* The icon is centered on the first line of text. */
+  .callout > .callout__icon {
+    block-size: var(--spacing-icon-sm);
+    grid-column: 1;
+    grid-row: 1;
+    inline-size: var(--spacing-icon-sm);
+    margin-block-start: calc(
+      (
+          var(--text-body-md--line-height) * var(--text-body-md) -
+            var(--spacing-icon-sm)
+        ) /
+        2
+    );
+  }
+
+  .callout--note {
+    background-color: var(--docs-accent-container);
+    border: 1px solid var(--color-outline-variant);
+    color: var(--docs-on-accent-container);
+  }
+
+  .callout--caution {
+    background-color: var(--color-warning-container);
+    color: var(--color-on-warning-container);
+  }
+
+  /* stylelint-enable selector-class-pattern */
+
+  header img {
+    block-size: var(--spacing-icon-lg);
+    inline-size: var(--spacing-icon-lg);
+  }
+
+  /* Header: the search field and its shortcut, as the Figma top bar. */
+  button[data-open-modal] {
+    border-radius: var(--radius-md);
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  /* Fixed width of the mockup where the field shows its label (below, it takes its content). */
+  @variant lg {
+    button[data-open-modal] {
+      inline-size: var(--container-search-width);
+    }
+  }
+
+  button[data-open-modal] > span {
+    font-size: var(--text-body-sm);
+    line-height: var(--text-body-sm--line-height);
+  }
+
+  button[data-open-modal] > kbd {
+    background-color: var(--color-surface-container);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-xs);
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-sm);
+    line-height: var(--text-mono-sm--line-height);
+    padding: var(--spacing-xs);
+  }
+
+  button[data-open-modal] > kbd > kbd {
+    font-family: inherit;
+  }
+}

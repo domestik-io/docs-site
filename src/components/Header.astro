@@ -1,0 +1,24 @@
+---
+import LanguageSelect from "@astrojs/starlight/components/LanguageSelect.astro";
+import Search from "@astrojs/starlight/components/Search.astro";
+import SiteTitle from "./SiteTitle.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+---
+
+<div class="flex h-full items-center justify-between gap-xl">
+  <SiteTitle />
+  <div class="flex items-center gap-lg">
+    <Search />
+    <!-- The mobile menu already carries the theme and language selectors. -->
+    <div class="hidden items-center gap-lg md:flex">
+      <ThemeToggle />
+      <LanguageSelect />
+    </div>
+  </div>
+</div>
+
+<script>
+  import { syncSearchLabel } from "../scripts/search-label";
+
+  syncSearchLabel();
+</script>

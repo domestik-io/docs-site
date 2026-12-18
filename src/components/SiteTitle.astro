@@ -1,0 +1,18 @@
+---
+import mark from "@domestik-io/assets/logo/mark.svg";
+
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+---
+
+<a href={siteTitleHref} class="flex items-center gap-md no-underline">
+  <img src={mark.src} width={mark.width} height={mark.height} alt="" />
+  <span class="text-title-md text-on-surface" translate="no">
+    {siteTitle}
+  </span>
+  <span class="text-body-md text-outline" aria-hidden="true">
+    /
+  </span>
+  <span class="text-body-md text-on-surface-variant">
+    {Astro.locals.t("domestik.siteTitle.section")}
+  </span>
+</a>

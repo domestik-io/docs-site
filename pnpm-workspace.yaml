@@ -1,0 +1,5 @@
+minimumReleaseAgeExclude:
+  - "@domestik-io/assets@1.0.0"
+  - "@domestik-io/tokens@1.2.0"
+overrides:
+  "@astrojs/markdown-satteri": 0.5.0
