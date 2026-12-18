@@ -1,3 +1,4 @@
+import { remarkCallouts } from "./callouts";
 import { remarkInjectMacroImport } from "./inject-macro-import";
 import { remarkMermaidBlocks } from "./mermaid-blocks";
 import { remarkResolveMdxLinks } from "./resolve-mdx-links";
@@ -8,5 +9,10 @@ export function contentRemarkPlugins(contentRoot: string, pages: Set<string>) {
     typeof remarkResolveMdxLinks,
     { contentRoot: string; pages: Set<string> },
   ] = [remarkResolveMdxLinks, { contentRoot, pages }];
-  return [remarkMermaidBlocks, resolveLinks, remarkInjectMacroImport];
+  return [
+    remarkMermaidBlocks,
+    remarkCallouts,
+    resolveLinks,
+    remarkInjectMacroImport,
+  ];
 }

@@ -17,3 +17,15 @@ export async function waitForDiagrams(page: Page): Promise<void> {
     return nodes.every((node) => node.querySelector("svg") !== null);
   });
 }
+
+/** Waits until Expressive Code's script has made every scrollable code block focusable. */
+export async function waitForCodeBlocks(page: Page): Promise<void> {
+  await page.waitForFunction(() => {
+    const blocks = [...document.querySelectorAll(".expressive-code pre")];
+    return blocks.every(
+      (block) =>
+        block.scrollWidth <= block.clientWidth ||
+        block.hasAttribute("tabindex"),
+    );
+  });
+}

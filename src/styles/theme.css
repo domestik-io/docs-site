@@ -357,10 +357,12 @@
     display: none;
   }
 
-  /* stylelint-disable selector-class-pattern -- Starlight's BEM classes. */
+  /* stylelint-disable selector-class-pattern -- Starlight's BEM classes and the callout ones. */
 
-  /* Alerts: a soft container with its own text color, a 1px rule on the note only, no side bar. */
-  .starlight-aside {
+  /* Alerts: Starlight asides and the callouts of the author guide (blockquotes starting with
+     **Note** or **Attention**). A soft container with its own text color, a 1px rule on the note
+     only, no side bar. */
+  :is(.starlight-aside, .callout) {
     border-inline-start-width: 0;
     border-radius: var(--radius-md);
     font-size: var(--text-body-md);
@@ -374,11 +376,35 @@
     line-height: var(--text-body-md--line-height);
   }
 
-  .starlight-aside__icon {
+  :is(.starlight-aside__icon, .callout__icon) {
     font-size: var(--spacing-icon-sm);
   }
 
-  .starlight-aside--note {
+  /* The callout: the icon in a first column, the paragraphs in the second. */
+  .callout {
+    column-gap: var(--spacing-md);
+    display: grid;
+    grid-template-columns: auto 1fr;
+  }
+
+  .callout > * {
+    grid-column: 2;
+    margin-block: 0;
+  }
+
+  .callout > * + * {
+    margin-top: var(--spacing-md);
+  }
+
+  .callout > .callout__icon {
+    block-size: 1em;
+    grid-column: 1;
+    grid-row: 1;
+    inline-size: 1em;
+    margin-block: calc((var(--text-body-md--line-height) * 1em - 1em) / 2);
+  }
+
+  :is(.starlight-aside--note, .callout--note) {
     --sl-color-asides-text-accent: var(--docs-on-accent-container);
 
     background-color: var(--docs-accent-container);
@@ -393,7 +419,7 @@
     color: var(--color-on-success-container);
   }
 
-  .starlight-aside--caution {
+  :is(.starlight-aside--caution, .callout--caution) {
     --sl-color-asides-text-accent: var(--color-on-warning-container);
 
     background-color: var(--color-warning-container);

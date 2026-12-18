@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { setTheme, themes, waitForDiagrams } from "./themes";
+import { setTheme, themes, waitForCodeBlocks, waitForDiagrams } from "./themes";
 
 type Violations = Awaited<ReturnType<AxeBuilder["analyze"]>>["violations"];
 
@@ -19,6 +19,7 @@ const paths = [
   "/fr/ci/",
   "/fr/ci/reference/build/",
   "/fr/ci/changelog/",
+  "/fr/ci/surcharger/",
 ];
 
 for (const theme of themes) {
@@ -30,6 +31,7 @@ for (const theme of themes) {
       await page.goto(path);
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
       await waitForDiagrams(page);
+      await waitForCodeBlocks(page);
       const { violations } = await new AxeBuilder({ page })
         .withTags(tags)
         .analyze();
