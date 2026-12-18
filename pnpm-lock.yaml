@@ -198,8 +198,8 @@ importers:
         specifier: 1.0.0
         version: 1.0.0
       '@domestik-io/tokens':
-        specifier: 1.1.0
-        version: 1.1.0
+        specifier: 1.2.0
+        version: 1.2.0
       astro:
         specifier: 7.5.2
         version: 7.5.2(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.12)(@typescript-eslint/types@8.76.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -787,8 +787,8 @@ packages:
     resolution: {integrity: sha512-dgh5JHzwADWCFZEjRsREL3k/VYj/mcOZ82zuOPxgo/713GdQW8KFnQKrZfjWDJRybXvid+K+3Uv2TT8d++gyGQ==}
     engines: {node: '>=26.15.1 <27'}
 
-  '@domestik-io/tokens@1.1.0':
-    resolution: {integrity: sha512-YQLLHB+xPBjLsn8da+YqO1F/h44CQZXltJK2jqKudv2X3qXA/kqrgqbh0ADGFTLFPx5hEuCRQZceRrzhPAjxKA==}
+  '@domestik-io/tokens@1.2.0':
+    resolution: {integrity: sha512-ZshCnJb3L3iuX17IbWp13QwNb4NK0CflWptnzn24vVovT+uXcnGO0Qsm6EHTC2L/Y5OW2dk+5LGHxrS8+qD+Ng==}
     engines: {node: '>=26.15.1 <27'}
 
   '@dual-bundle/import-meta-resolve@4.2.1':
@@ -4783,7 +4783,7 @@ snapshots:
 
   '@domestik-io/assets@1.0.0': {}
 
-  '@domestik-io/tokens@1.1.0': {}
+  '@domestik-io/tokens@1.2.0': {}
 
   '@dual-bundle/import-meta-resolve@4.2.1': {}
 
