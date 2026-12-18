@@ -51,32 +51,43 @@ for (const theme of themes) {
   });
 }
 
-test("no yellow text on light surfaces", async ({ page }) => {
-  await setTheme(page, "light");
-  for (const path of paths) {
-    await page.goto(path);
-    await waitForDiagrams(page);
-    const offenders = await page.evaluate(() => {
-      const root = document.documentElement;
-      // The probe turns the token into a computed color, whatever its notation.
-      const probe = document.createElement("span");
-      probe.style.color = "var(--color-brand-yellow)";
-      root.append(probe);
-      const yellow = getComputedStyle(probe).color;
-      probe.remove();
-      return [...document.body.querySelectorAll("*")]
-        .filter(
-          (element) =>
-            element.checkVisibility() &&
-            [...element.childNodes].some(
-              (node) =>
-                node.nodeType === Node.TEXT_NODE &&
-                (node.textContent ?? "").trim() !== "",
-            ) &&
-            getComputedStyle(element).color === yellow,
-        )
-        .map((element) => element.outerHTML.slice(0, 120));
-    });
-    expect(offenders, path).toEqual([]);
-  }
-});
+// Light: yellow text is unreadable. Dark: the charter allows the yellow once per page, and the logo uses it.
+// In dark, on-primary-container is a pale yellow; in light it is the navy of body text.
+const yellowTokens = {
+  light: ["--color-brand-yellow"],
+  dark: ["--color-brand-yellow", "--color-on-primary-container"],
+};
+
+for (const theme of ["light", "dark"] as const) {
+  test(`no yellow text in ${theme} theme`, async ({ page }) => {
+    await setTheme(page, theme);
+    for (const path of paths) {
+      await page.goto(path);
+      await waitForDiagrams(page);
+      const offenders = await page.evaluate((tokens) => {
+        const root = document.documentElement;
+        // The probe turns the token into a computed color, whatever its notation.
+        const probe = document.createElement("span");
+        root.append(probe);
+        const yellows = tokens.map((token) => {
+          probe.style.color = `var(${token})`;
+          return getComputedStyle(probe).color;
+        });
+        probe.remove();
+        return [...document.body.querySelectorAll("*")]
+          .filter(
+            (element) =>
+              element.checkVisibility() &&
+              [...element.childNodes].some(
+                (node) =>
+                  node.nodeType === Node.TEXT_NODE &&
+                  (node.textContent ?? "").trim() !== "",
+              ) &&
+              yellows.includes(getComputedStyle(element).color),
+          )
+          .map((element) => element.outerHTML.slice(0, 120));
+      }, yellowTokens[theme]);
+      expect(offenders, path).toEqual([]);
+    }
+  });
+}

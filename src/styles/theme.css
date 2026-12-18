@@ -7,7 +7,20 @@
 
 /* Starlight keeps its own variable names: each one points to a token, none has a value of its own. */
 @layer theme {
+  /* The accent follows primary in light (navy). In dark, primary is the brand yellow, which the
+     charter allows at most once per page (the logo): links and the current page stay neutral. */
+  :root[data-theme="dark"] {
+    --docs-accent: var(--color-on-surface);
+    --docs-on-accent: var(--color-surface);
+    --docs-accent-container: var(--color-surface-container-high);
+    --docs-on-accent-container: var(--color-on-surface);
+  }
+
   :root {
+    --docs-accent: var(--color-primary);
+    --docs-on-accent: var(--color-on-primary);
+    --docs-accent-container: var(--color-primary-container);
+    --docs-on-accent-container: var(--color-on-primary-container);
     --sl-color-white: var(--color-on-surface);
     --sl-color-gray-1: var(--color-on-surface);
     --sl-color-text: var(--color-on-surface);
@@ -25,12 +38,12 @@
     --sl-color-bg: var(--color-surface);
     --sl-color-bg-nav: var(--color-surface-container-low);
     --sl-color-bg-sidebar: var(--color-surface-container-low);
-    --sl-color-accent-low: var(--color-primary-container);
-    --sl-color-accent: var(--color-primary);
-    --sl-color-text-accent: var(--color-primary);
-    --sl-color-bg-accent: var(--color-primary);
-    --sl-color-accent-high: var(--color-on-primary-container);
-    --sl-color-text-invert: var(--color-on-primary);
+    --sl-color-accent-low: var(--docs-accent-container);
+    --sl-color-accent: var(--docs-accent);
+    --sl-color-text-accent: var(--docs-accent);
+    --sl-color-bg-accent: var(--docs-accent);
+    --sl-color-accent-high: var(--docs-on-accent-container);
+    --sl-color-text-invert: var(--docs-on-accent);
     --sl-color-red-low: var(--color-error-container);
     --sl-color-red: var(--color-error);
     --sl-color-red-high: var(--color-on-error-container);
@@ -73,8 +86,8 @@
 @layer components {
   /* Starlight marks the current page with a solid fill: the charter wants the soft container. */
   .sidebar-content a[aria-current="page"] {
-    background-color: var(--color-primary-container);
-    color: var(--color-on-primary-container);
+    background-color: var(--docs-accent-container);
+    color: var(--docs-on-accent-container);
     border-radius: var(--radius-md);
   }
 
