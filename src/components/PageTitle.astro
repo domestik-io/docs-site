@@ -26,17 +26,20 @@ const updated = new Intl.DateTimeFormat(lang, {
   {groups && (
     <nav
       aria-label={t("domestik.breadcrumb.label")}
-      class="flex flex-wrap gap-xs text-body-sm text-on-surface-variant"
+      class="flex flex-wrap gap-sm text-body-sm text-on-surface-variant"
     >
-      <a href={siteTitleHref} class="text-on-surface-variant no-underline">
-        {t("domestik.siteTitle.section")}
-      </a>
-      {groups.map((label) => (
-        <span>
-          <span aria-hidden="true">/</span> {label}
-        </span>
-      ))}
-      <span class="font-semibold text-on-surface">
+      <span>
+        <a href={siteTitleHref} class="text-on-surface-variant no-underline">
+          {t("domestik.siteTitle.section")}
+        </a>
+        {groups.map((label) => (
+          <>
+            {" "}
+            <span aria-hidden="true">/</span> {label}
+          </>
+        ))}
+      </span>
+      <span class="font-medium text-on-surface">
         <span aria-hidden="true">/</span> {entry.data.title}
       </span>
     </nav>
@@ -49,7 +52,7 @@ const updated = new Intl.DateTimeFormat(lang, {
         ? "text-brand-xl"
         : isDomainHome
           ? "text-brand-lg"
-          : "text-headline-lg",
+          : "text-display-lg-mobile md:text-display-lg",
     ]}
   >
     {entry.data.title}

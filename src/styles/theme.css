@@ -71,7 +71,7 @@
     --sl-text-xs: var(--text-label-md);
     --sl-text-code: var(--text-mono-md);
     --sl-text-code-sm: var(--text-mono-sm);
-    --sl-text-h1: var(--text-headline-lg);
+    --sl-text-h1: var(--text-display-lg);
     --sl-text-h2: var(--text-headline-md);
     --sl-text-h3: var(--text-title-md);
     --sl-text-h4: var(--text-title-md);
@@ -79,6 +79,12 @@
     --sl-sidebar-width: var(--container-sidebar-width);
     --sl-content-pad-x: var(--spacing-3xl);
     --sl-nav-pad-x: var(--spacing-xl);
+    --sl-nav-pad-y: var(--spacing-md);
+
+    /* The 44px target, the padding above and below it, and the 1px rule of the bar. */
+    --sl-nav-height: calc(
+      var(--spacing-target-min) + 2 * var(--spacing-md) + 1px
+    );
   }
 }
 
@@ -142,6 +148,25 @@
     font-weight: var(--text-body-sm--font-weight);
   }
 
+  /* Page content: body-md text, headings with the full style of their level. */
+  .sl-markdown-content {
+    font-size: var(--text-body-md);
+    letter-spacing: var(--text-body-md--letter-spacing);
+    line-height: var(--text-body-md--line-height);
+  }
+
+  .sl-markdown-content h2 {
+    font-weight: var(--text-headline-md--font-weight);
+    letter-spacing: var(--text-headline-md--letter-spacing);
+    line-height: var(--text-headline-md--line-height);
+  }
+
+  .sl-markdown-content h3 {
+    font-weight: var(--text-title-md--font-weight);
+    letter-spacing: var(--text-title-md--letter-spacing);
+    line-height: var(--text-title-md--line-height);
+  }
+
   /* No rule between the title block and the article. */
   .content-panel + .content-panel {
     border-top-width: 0;
@@ -154,7 +179,11 @@
     border-radius: var(--radius-md);
     box-shadow: none;
     color: var(--color-on-surface-variant);
-    font-size: var(--text-body-sm);
+    font-size: var(--text-label-md);
+    font-weight: var(--text-label-md--font-weight);
+    letter-spacing: var(--text-label-md--letter-spacing);
+    line-height: var(--text-label-md--line-height);
+    padding: var(--spacing-md) var(--spacing-lg);
   }
 
   .pagination-links svg {
@@ -163,16 +192,37 @@
 
   .pagination-links .link-title {
     color: var(--color-on-surface);
-    font-size: var(--text-title-md);
-    font-weight: var(--text-title-md--font-weight);
+    display: block;
+    font-size: var(--text-label-lg);
+    font-weight: var(--text-label-lg--font-weight);
+    letter-spacing: var(--text-label-lg--letter-spacing);
+    line-height: var(--text-label-lg--line-height);
   }
 
-  /* Table of contents: a rule on the left, a strong one on the current entry. */
+  /* Table of contents: label-md title, body-sm entries 4px apart, a rule on the left and a
+     strong one on the current entry. */
+  .right-sidebar h2 {
+    font-size: var(--text-label-md);
+    font-weight: var(--text-label-md--font-weight);
+    letter-spacing: var(--text-label-md--letter-spacing);
+    line-height: var(--text-label-md--line-height);
+  }
+
+  .right-sidebar starlight-toc ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
   .right-sidebar starlight-toc a {
+    --pad-inline: var(--spacing-md);
+
     border-inline-start: 2px solid var(--color-outline-variant);
     border-radius: 0;
     color: var(--color-on-surface-variant);
-    padding-block: var(--spacing-sm);
+    font-size: var(--text-body-sm);
+    line-height: var(--text-body-sm--line-height);
+    padding-block: var(--spacing-xs);
   }
 
   .right-sidebar starlight-toc a[aria-current="true"] {
@@ -197,18 +247,21 @@
   }
   /* stylelint-enable custom-property-pattern */
 
-  /* Tables: bordered and rounded, header row on the lighter surface. */
+  /* Tables: bordered and rounded, header row on the container surface (label-md), cells on the
+     lowest one (body-sm). */
   .sl-markdown-content table {
     border: 1px solid var(--color-outline-variant);
     border-collapse: separate;
     border-radius: var(--radius-md);
     border-spacing: 0;
     display: table;
-    font-size: var(--text-body-md);
+    font-size: var(--text-body-sm);
+    line-height: var(--text-body-sm--line-height);
     width: 100%;
   }
 
   .sl-markdown-content :is(th, td) {
+    background-color: var(--color-surface-container-low);
     border-bottom: 1px solid var(--color-outline-variant);
     border-top-width: 0;
     overflow-wrap: anywhere;
@@ -220,13 +273,36 @@
   }
 
   .sl-markdown-content thead th {
-    background-color: var(--color-surface-container-low);
-    font-size: var(--text-body-sm);
+    background-color: var(--color-surface-container);
+    color: var(--color-on-surface-variant);
+    font-size: var(--text-label-md);
+    font-weight: var(--text-label-md--font-weight);
+    letter-spacing: var(--text-label-md--letter-spacing);
+    line-height: var(--text-label-md--line-height);
+    padding: var(--spacing-sm) var(--spacing-lg);
+  }
+
+  /* The cell backgrounds follow the rounded corners of the table. */
+  .sl-markdown-content thead tr:first-child th:first-child {
+    border-start-start-radius: var(--radius-md);
+  }
+
+  .sl-markdown-content thead tr:first-child th:last-child {
+    border-start-end-radius: var(--radius-md);
+  }
+
+  .sl-markdown-content tbody tr:last-child td:first-child {
+    border-end-start-radius: var(--radius-md);
+  }
+
+  .sl-markdown-content tbody tr:last-child td:last-child {
+    border-end-end-radius: var(--radius-md);
   }
 
   .sl-markdown-content td code {
     font-family: var(--font-mono);
     font-size: var(--text-mono-sm);
+    line-height: var(--text-mono-sm--line-height);
   }
 
   /* Mermaid diagrams: the source as text until the script draws it, then the drawing at natural
@@ -281,11 +357,79 @@
     display: none;
   }
 
-  /* Warning: the warning container, with the text color made for it, and no side bar. */
-  /* stylelint-disable-next-line selector-class-pattern -- Starlight's BEM class. */
-  .starlight-aside--caution {
-    background-color: var(--color-warning-container);
+  /* stylelint-disable selector-class-pattern -- Starlight's BEM classes. */
+
+  /* Alerts: a soft container with its own text color, a 1px rule on the note only, no side bar. */
+  .starlight-aside {
     border-inline-start-width: 0;
+    border-radius: var(--radius-md);
+    font-size: var(--text-body-md);
+    line-height: var(--text-body-md--line-height);
+    padding: var(--spacing-lg);
+  }
+
+  .starlight-aside__title {
+    font-size: var(--text-body-md);
+    gap: var(--spacing-md);
+    line-height: var(--text-body-md--line-height);
+  }
+
+  .starlight-aside__icon {
+    font-size: var(--spacing-icon-sm);
+  }
+
+  .starlight-aside--note {
+    --sl-color-asides-text-accent: var(--docs-on-accent-container);
+
+    background-color: var(--docs-accent-container);
+    border: 1px solid var(--color-outline-variant);
+    color: var(--docs-on-accent-container);
+  }
+
+  .starlight-aside--tip {
+    --sl-color-asides-text-accent: var(--color-on-success-container);
+
+    background-color: var(--color-success-container);
+    color: var(--color-on-success-container);
+  }
+
+  .starlight-aside--caution {
+    --sl-color-asides-text-accent: var(--color-on-warning-container);
+
+    background-color: var(--color-warning-container);
     color: var(--color-on-warning-container);
+  }
+
+  .starlight-aside--danger {
+    --sl-color-asides-text-accent: var(--color-on-error-container);
+
+    background-color: var(--color-error-container);
+    color: var(--color-on-error-container);
+  }
+
+  /* stylelint-enable selector-class-pattern */
+
+  /* Header: the search field and its shortcut, as the Figma top bar. */
+  button[data-open-modal] {
+    border-radius: var(--radius-md);
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  button[data-open-modal] > span {
+    font-size: var(--text-body-sm);
+    line-height: var(--text-body-sm--line-height);
+  }
+
+  button[data-open-modal] > kbd {
+    background-color: var(--color-surface-container);
+    border: 1px solid var(--color-outline-variant);
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-sm);
+    line-height: var(--text-mono-sm--line-height);
+    padding: var(--spacing-xs);
+  }
+
+  button[data-open-modal] > kbd > kbd {
+    font-family: inherit;
   }
 }
