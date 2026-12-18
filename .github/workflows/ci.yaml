@@ -37,7 +37,7 @@ jobs:
       # The container runs as the `node` user (uid 1000): let it write build output in the workspace.
       - run: chmod -R a+rwX .
       # Same command as `make check` locally, on the image built above.
-      - run: docker compose run --rm --no-build dev make check-in-container
+      - run: docker compose run --rm dev make check-in-container
 
   pr-title:
     if: github.event_name == 'pull_request'
