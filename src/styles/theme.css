@@ -287,6 +287,11 @@
     overflow-x: auto;
   }
 
+  .table-scroll:focus-visible {
+    outline: 2px solid var(--color-on-surface);
+    outline-offset: 2px;
+  }
+
   /* A table never gets narrower than its longest word: it scrolls in its box instead. */
   .sl-markdown-content table {
     border-collapse: separate;
@@ -317,6 +322,11 @@
     letter-spacing: var(--text-label-md--letter-spacing);
     line-height: var(--text-label-md--line-height);
     padding: var(--spacing-sm) var(--spacing-lg);
+  }
+
+  /* Inline code in a cell is never cut: the column takes its width and the table scrolls. */
+  .sl-markdown-content :is(th, td) code {
+    white-space: nowrap;
   }
 
   .sl-markdown-content td code {

@@ -19,6 +19,7 @@ export const collections = {
         "domestik.breadcrumb.label": z.string(),
         "domestik.page.lastUpdated": z.string(),
         "domestik.theme.label": z.string(),
+        "domestik.table.label": z.string(),
       }),
     }),
   }),

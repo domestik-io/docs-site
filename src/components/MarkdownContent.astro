@@ -1,13 +1,24 @@
 ---
 import StarlightMarkdownContent from "@astrojs/starlight/components/MarkdownContent.astro";
+
+const tableLabel = Astro.locals.t("domestik.table.label");
 ---
 
 <StarlightMarkdownContent>
   <slot />
 </StarlightMarkdownContent>
 
+<span hidden data-table-label={tableLabel}></span>
+
 <script>
   import { renderMermaid } from "../scripts/mermaid";
+  import { focusOverflowingTables } from "../scripts/table-scroll";
 
   void renderMermaid();
+  focusOverflowingTables(
+    document,
+    document.querySelector<HTMLElement>("[data-table-label]")?.dataset[
+      "tableLabel"
+    ] ?? "",
+  );
 </script>

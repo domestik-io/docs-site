@@ -13,11 +13,16 @@ async function render(markdown: string): Promise<string> {
 }
 
 describe("remarkTableScroll", () => {
-  it("wraps a table in a focusable scroll box", async () => {
+  it("wraps a table in a scroll box", async () => {
     const html = await render("| A | B |\n|---|---|\n| 1 | 2 |\n");
     expect(html).toMatch(
-      /<div class="table-scroll" tabindex="0">\s*<table>[\s\S]*<\/table>\s*<\/div>/,
+      /<div class="table-scroll">\s*<table>[\s\S]*<\/table>\s*<\/div>/,
     );
+  });
+
+  it("leaves the focus to the page script: no tabindex in the markup", async () => {
+    const html = await render("| A |\n|---|\n| 1 |\n");
+    expect(html).not.toContain("tabindex");
   });
 
   it("wraps each table once and leaves the other content alone", async () => {
