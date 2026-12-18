@@ -178,6 +178,24 @@
     border-top-width: 0;
   }
 
+  /* Previous and next pages: two equal columns, the next page stays on the right even alone;
+     a single column on a narrow screen. */
+  .pagination-links {
+    gap: var(--spacing-lg);
+    grid-template-columns: 1fr;
+  }
+
+  /* stylelint-disable-next-line media-query-no-invalid -- Tailwind's theme() function. */
+  @media (width >= theme(--breakpoint-sm)) {
+    .pagination-links {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .pagination-links a[rel="next"] {
+      grid-column: 2;
+    }
+  }
+
   /* Previous and next pages: two bordered cards, label above the title, no arrow. */
   .pagination-links a {
     background-color: var(--color-surface-container-low);
