@@ -167,10 +167,17 @@
     line-height: var(--text-title-md--line-height);
   }
 
-  /* Theme picker: Starlight fixes its width at 6.25em, too narrow for « Sombre » at our size.
-     Auto takes the widest option, so the label never shifts or truncates. */
-  starlight-theme-select select {
-    width: auto;
+  /* Theme toggle: one icon per mode, the one of the current mode only. */
+  theme-toggle [data-icon="auto"],
+  theme-toggle [data-icon="light"],
+  theme-toggle [data-icon="dark"] {
+    display: none;
+  }
+
+  theme-toggle[data-mode="auto"] [data-icon="auto"],
+  theme-toggle[data-mode="light"] [data-icon="light"],
+  theme-toggle[data-mode="dark"] [data-icon="dark"] {
+    display: block;
   }
 
   /* No rule between the title block and the article. */

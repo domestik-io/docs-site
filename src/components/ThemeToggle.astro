@@ -1,0 +1,63 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+
+// One button that cycles Auto, Light, Dark. The theme is stored the way Starlight's own selector
+// stores it (`starlight-theme` in localStorage, `data-theme` on <html>), so its anti-flash script
+// and the Mermaid sync keep working.
+const t = Astro.locals.t;
+const names = JSON.stringify({
+  auto: t("domestik.theme.label", { theme: t("themeSelect.auto") }),
+  light: t("domestik.theme.label", { theme: t("themeSelect.light") }),
+  dark: t("domestik.theme.label", { theme: t("themeSelect.dark") }),
+});
+---
+
+<theme-toggle data-names={names} data-mode="auto">
+  <button
+    type="button"
+    aria-label={t("domestik.theme.label", { theme: t("themeSelect.auto") })}
+    class="flex size-target-min cursor-pointer items-center justify-center rounded-md border border-outline text-on-surface hover:bg-surface-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-surface"
+  >
+    <span data-icon="auto">
+      <Icon name="laptop" size="var(--spacing-icon-sm)" />
+    </span>
+    <span data-icon="light">
+      <Icon name="sun" size="var(--spacing-icon-sm)" />
+    </span>
+    <span data-icon="dark">
+      <Icon name="moon" size="var(--spacing-icon-sm)" />
+    </span>
+  </button>
+  <span class="sr-only" role="status"></span>
+</theme-toggle>
+
+{/* Inlined so that the button shows the stored mode at once, without waiting for the module. */}
+<script is:inline>
+  (() => {
+    const stored =
+      typeof localStorage !== "undefined" &&
+      localStorage.getItem("starlight-theme");
+    const mode = stored === "light" || stored === "dark" ? stored : "auto";
+    document.querySelectorAll("theme-toggle").forEach((toggle) => {
+      toggle.dataset.mode = mode;
+      const names = JSON.parse(toggle.dataset.names);
+      toggle.querySelector("button").setAttribute("aria-label", names[mode]);
+    });
+  })();
+</script>
+
+<script>
+  import { cycleTheme, followSystemTheme } from "../scripts/theme-toggle";
+
+  followSystemTheme(document);
+
+  class ThemeToggle extends HTMLElement {
+    constructor() {
+      super();
+      this.querySelector("button")?.addEventListener("click", () => {
+        cycleTheme(document);
+      });
+    }
+  }
+  customElements.define("theme-toggle", ThemeToggle);
+</script>

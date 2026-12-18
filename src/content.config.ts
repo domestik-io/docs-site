@@ -18,6 +18,7 @@ export const collections = {
         "domestik.siteTitle.section": z.string(),
         "domestik.breadcrumb.label": z.string(),
         "domestik.page.lastUpdated": z.string(),
+        "domestik.theme.label": z.string(),
       }),
     }),
   }),
