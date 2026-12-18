@@ -204,6 +204,11 @@
     padding-top: var(--spacing-page-top);
   }
 
+  /* The breadcrumb list has no indent. */
+  ol[data-breadcrumb] {
+    padding: 0;
+  }
+
   /* No rule between the title block and the article. */
   .content-panel + .content-panel {
     border-top-width: 0;

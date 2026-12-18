@@ -28,24 +28,30 @@ const updated = new Intl.DateTimeFormat(lang, {
 
 <div class="flex flex-col gap-md">
   {groups && (
-    <nav
-      aria-label={t("domestik.breadcrumb.label")}
-      class="flex flex-wrap gap-sm text-body-sm text-on-surface-variant"
-    >
-      <span>
-        <a href={siteTitleHref} class="text-on-surface-variant no-underline">
-          {t("domestik.siteTitle.section")}
-        </a>
+    <nav aria-label={t("domestik.breadcrumb.label")}>
+      <ol
+        data-breadcrumb
+        class="flex list-none flex-wrap gap-x-xs text-body-sm text-on-surface-variant"
+      >
+        {/* Each item carries the separator that follows it, so a line never starts with "/". */}
+        <li class="inline-flex gap-xs">
+          <a href={siteTitleHref} class="text-on-surface-variant no-underline">
+            {t("domestik.siteTitle.section")}
+          </a>
+          <span aria-hidden="true">/</span>
+        </li>
         {groups.map((label) => (
-          <>
-            {" "}
-            <span aria-hidden="true">/</span> {label}
-          </>
+          <li class="inline-flex gap-xs">
+            <span>{label}</span>
+            <span aria-hidden="true">/</span>
+          </li>
         ))}
-      </span>
-      <span class="font-medium text-on-surface">
-        <span aria-hidden="true">/</span> {entry.data.title}
-      </span>
+        <li class="flex">
+          <span aria-current="page" class="font-medium text-on-surface">
+            {entry.data.title}
+          </span>
+        </li>
+      </ol>
     </nav>
   )}
   <h1
