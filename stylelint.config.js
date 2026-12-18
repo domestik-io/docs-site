@@ -1,6 +1,7 @@
 const tailwindAtRules = [
   "theme",
   "custom-variant",
+  "variant",
   "utility",
   "source",
   "plugin",

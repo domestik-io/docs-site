@@ -191,13 +191,12 @@
      a single column on a narrow screen. */
   .pagination-links {
     gap: var(--spacing-lg);
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  /* stylelint-disable-next-line media-query-no-invalid -- Tailwind's theme() function. */
-  @media (width >= theme(--breakpoint-sm)) {
+  @variant sm {
     .pagination-links {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .pagination-links a[rel="next"] {
