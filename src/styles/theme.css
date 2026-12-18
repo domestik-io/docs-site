@@ -88,6 +88,26 @@
     border-top-width: 0;
   }
 
+  /* Previous and next pages: two bordered cards, label above the title, no arrow. */
+  .pagination-links a {
+    background-color: var(--color-surface-container-low);
+    border-color: var(--color-outline-variant);
+    border-radius: var(--radius-md);
+    box-shadow: none;
+    color: var(--color-on-surface-variant);
+    font-size: var(--text-body-sm);
+  }
+
+  .pagination-links svg {
+    display: none;
+  }
+
+  .pagination-links .link-title {
+    color: var(--color-on-surface);
+    font-size: var(--text-title-md);
+    font-weight: 600;
+  }
+
   /* Table of contents: a rule on the left, a strong one on the current entry. */
   .right-sidebar starlight-toc a {
     border-inline-start: 2px solid var(--color-outline-variant);
@@ -100,40 +120,22 @@
     color: var(--color-on-surface);
   }
 
+  .pagination-links a:hover {
+    border-color: var(--color-outline);
+  }
+
   /* Code blocks: the Copy button is always visible, and readable on the light header band. */
   .expressive-code .copy button {
     opacity: 1;
   }
 
+  /* stylelint-disable custom-property-pattern -- Expressive Code names its own variables in camelCase. */
   .expressive-code .frame.has-title {
     --ec-frm-inlBtnFg: var(--color-on-surface);
     --ec-frm-inlBtnBg: var(--color-surface-container-low);
     --ec-frm-inlBtnBgIdleOpa: 1;
   }
-
-  /* Previous and next pages: two bordered cards, label above the title, no arrow. */
-  .pagination-links a {
-    background-color: var(--color-surface-container-low);
-    border-color: var(--color-outline-variant);
-    border-radius: var(--radius-md);
-    box-shadow: none;
-    color: var(--color-on-surface-variant);
-    font-size: var(--text-body-sm);
-  }
-
-  .pagination-links a:hover {
-    border-color: var(--color-outline);
-  }
-
-  .pagination-links svg {
-    display: none;
-  }
-
-  .pagination-links .link-title {
-    color: var(--color-on-surface);
-    font-size: var(--text-title-md);
-    font-weight: 600;
-  }
+  /* stylelint-enable custom-property-pattern */
 
   /* Tables: bordered and rounded, header row on the lighter surface. */
   .sl-markdown-content table {
@@ -168,6 +170,7 @@
   }
 
   /* Warning: the warning container, with the text color made for it, and no side bar. */
+  /* stylelint-disable-next-line selector-class-pattern -- Starlight's BEM class. */
   .starlight-aside--caution {
     background-color: var(--color-warning-container);
     border-inline-start-width: 0;

@@ -102,6 +102,11 @@ export default tseslint.config(
     rules: { ...tailwindRules, ...noHexColor },
   },
   {
+    // This test feeds hex colors to the parser of the tokens stylesheet.
+    files: ["test/token-color.test.ts"],
+    rules: { "no-restricted-syntax": "off" },
+  },
+  {
     files: ["**/*.{js,ts}"],
     rules: noDefaultExport,
   },
