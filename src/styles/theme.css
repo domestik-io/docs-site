@@ -169,6 +169,27 @@
     font-size: var(--text-mono-sm);
   }
 
+  /* Mermaid diagrams: drawn at natural size, a wide one scrolls inside its block. */
+  .sl-markdown-content pre.mermaid {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-md);
+    color: var(--color-on-surface);
+    font-family: var(--font-sans);
+    overflow-x: auto;
+    padding: var(--spacing-lg);
+    text-align: center;
+    white-space: pre-wrap;
+  }
+
+  .sl-markdown-content pre.mermaid[data-processed] {
+    white-space: normal;
+  }
+
+  .sl-markdown-content pre.mermaid svg {
+    max-width: none;
+  }
+
   /* Warning: the warning container, with the text color made for it, and no side bar. */
   /* stylelint-disable-next-line selector-class-pattern -- Starlight's BEM class. */
   .starlight-aside--caution {

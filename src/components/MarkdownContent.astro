@@ -1,0 +1,13 @@
+---
+import StarlightMarkdownContent from "@astrojs/starlight/components/MarkdownContent.astro";
+---
+
+<StarlightMarkdownContent>
+  <slot />
+</StarlightMarkdownContent>
+
+<script>
+  import { renderMermaid } from "../scripts/mermaid";
+
+  void renderMermaid();
+</script>

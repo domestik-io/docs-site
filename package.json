@@ -23,6 +23,7 @@
     "@domestik-io/assets": "1.0.0",
     "@domestik-io/tokens": "1.1.0",
     "astro": "7.5.2",
+    "mermaid": "13.0.0",
     "unist-util-visit": "5.2.0"
   },
   "devDependencies": {

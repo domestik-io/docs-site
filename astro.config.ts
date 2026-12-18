@@ -5,6 +5,7 @@ import { defineConfig } from "astro/config";
 import { expressiveCode } from "./src/expressive-code";
 import { pageIndex } from "./src/content/page-index";
 import { remarkInjectMacroImport } from "./src/remark/inject-macro-import";
+import { remarkMermaidBlocks } from "./src/remark/mermaid-blocks";
 import { remarkResolveMdxLinks } from "./src/remark/resolve-mdx-links";
 import { checkCoverage } from "./src/sidebar/check-coverage";
 import { domainMenus } from "./src/sidebar/menus";
@@ -19,6 +20,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [
+        remarkMermaidBlocks,
         [remarkResolveMdxLinks, { contentRoot, pages }],
         remarkInjectMacroImport,
       ],
@@ -33,6 +35,7 @@ export default defineConfig({
       customCss: ["./src/styles/theme.css"],
       components: {
         Header: "./src/components/Header.astro",
+        MarkdownContent: "./src/components/MarkdownContent.astro",
         PageTitle: "./src/components/PageTitle.astro",
         SiteTitle: "./src/components/SiteTitle.astro",
       },
