@@ -8,7 +8,10 @@ export default defineConfig({
   reporter: "list",
   use: { baseURL: url },
   webServer: {
-    command: "pnpm exec astro preview --host 127.0.0.1 --port 4321",
+    // The server lives only as long as this run: --ignore-lock keeps it out of .astro/preview.json,
+    // which a killed server leaves behind and which would block the next run.
+    command:
+      "pnpm exec astro preview --ignore-lock --host 127.0.0.1 --port 4321",
     url,
     reuseExistingServer: false,
   },
