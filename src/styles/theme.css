@@ -40,9 +40,9 @@
     --sl-color-orange-low: var(--color-warning-container);
     --sl-color-orange: var(--color-warning);
     --sl-color-orange-high: var(--color-on-warning-container);
-    --sl-color-blue-low: var(--color-primary-container);
+    --sl-color-blue-low: var(--color-surface-container-high);
     --sl-color-blue: var(--color-outline);
-    --sl-color-blue-high: var(--color-on-primary-container);
+    --sl-color-blue-high: var(--color-on-surface);
     --sl-color-purple-low: var(--color-surface-container-high);
     --sl-color-purple: var(--color-secondary);
     --sl-color-purple-high: var(--color-on-surface);
@@ -69,11 +69,108 @@
   }
 }
 
-/* Starlight marks the current page with a solid fill: the charter wants the soft container. */
+/* What the mapping above cannot reach: Starlight's own markup, adjusted to the Figma screens. */
 @layer components {
+  /* Starlight marks the current page with a solid fill: the charter wants the soft container. */
   .sidebar-content a[aria-current="page"] {
     background-color: var(--color-primary-container);
     color: var(--color-on-primary-container);
     border-radius: var(--radius-md);
+  }
+
+  .sidebar-content summary .large {
+    font-size: var(--text-label-lg);
+    font-weight: 700;
+  }
+
+  /* No rule between the title block and the article. */
+  .content-panel + .content-panel {
+    border-top-width: 0;
+  }
+
+  /* Table of contents: a rule on the left, a strong one on the current entry. */
+  .right-sidebar starlight-toc a {
+    border-inline-start: 2px solid var(--color-outline-variant);
+    border-radius: 0;
+    color: var(--color-on-surface-variant);
+  }
+
+  .right-sidebar starlight-toc a[aria-current="true"] {
+    border-inline-start-color: var(--color-on-surface);
+    color: var(--color-on-surface);
+  }
+
+  /* Code blocks: the Copy button is always visible, and readable on the light header band. */
+  .expressive-code .copy button {
+    opacity: 1;
+  }
+
+  .expressive-code .frame.has-title {
+    --ec-frm-inlBtnFg: var(--color-on-surface);
+    --ec-frm-inlBtnBg: var(--color-surface-container-low);
+    --ec-frm-inlBtnBgIdleOpa: 1;
+  }
+
+  /* Previous and next pages: two bordered cards, label above the title, no arrow. */
+  .pagination-links a {
+    background-color: var(--color-surface-container-low);
+    border-color: var(--color-outline-variant);
+    border-radius: var(--radius-md);
+    box-shadow: none;
+    color: var(--color-on-surface-variant);
+    font-size: var(--text-body-sm);
+  }
+
+  .pagination-links a:hover {
+    border-color: var(--color-outline);
+  }
+
+  .pagination-links svg {
+    display: none;
+  }
+
+  .pagination-links .link-title {
+    color: var(--color-on-surface);
+    font-size: var(--text-title-md);
+    font-weight: 600;
+  }
+
+  /* Tables: bordered and rounded, header row on the lighter surface. */
+  .sl-markdown-content table {
+    border: 1px solid var(--color-outline-variant);
+    border-collapse: separate;
+    border-radius: var(--radius-md);
+    border-spacing: 0;
+    display: table;
+    font-size: var(--text-body-md);
+    width: 100%;
+  }
+
+  .sl-markdown-content :is(th, td) {
+    border-bottom: 1px solid var(--color-outline-variant);
+    border-top-width: 0;
+    overflow-wrap: anywhere;
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+
+  .sl-markdown-content tr:last-child td {
+    border-bottom-width: 0;
+  }
+
+  .sl-markdown-content thead th {
+    background-color: var(--color-surface-container-low);
+    font-size: var(--text-body-sm);
+  }
+
+  .sl-markdown-content td code {
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-sm);
+  }
+
+  /* Warning: the warning container, with the text color made for it, and no side bar. */
+  .starlight-aside--caution {
+    background-color: var(--color-warning-container);
+    border-inline-start-width: 0;
+    color: var(--color-on-warning-container);
   }
 }

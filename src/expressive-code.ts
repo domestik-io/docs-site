@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { readTokenColor } from "./token-color";
 
 // Expressive Code accepts var(--token) in styleOverrides, but a theme needs real colors: it
 // derives its UI colors from them. The two colors come from the tokens package, not from this
@@ -9,21 +10,12 @@ const tokensCss = readFileSync(
   "utf8",
 );
 
-function tokenColor(name: string): string {
-  const declaration = new RegExp(`--color-${name}:\\s*([^;]+);`);
-  const value = declaration.exec(tokensCss)?.[1];
-  if (value === undefined) {
-    throw new Error(
-      `The token --color-${name} is missing from @domestik-io/tokens.`,
-    );
-  }
-  return value;
-}
-
 // Monochrome code blocks, as in the Figma mockup: the theme has no syntax colors, so each
 // token takes the block's text color.
-const text = "var(--color-sidebar-on-surface)";
-const navy = "var(--color-brand-navy)";
+const textToken = "sidebar-on-surface";
+const navyToken = "brand-navy";
+const text = `var(--color-${textToken})`;
+const navy = `var(--color-${navyToken})`;
 
 export const expressiveCode = {
   themes: [
@@ -31,8 +23,8 @@ export const expressiveCode = {
       name: "domestik-monochrome",
       type: "dark",
       colors: {
-        "editor.foreground": tokenColor("sidebar-on-surface"),
-        "editor.background": tokenColor("brand-navy"),
+        "editor.foreground": readTokenColor(tokensCss, textToken),
+        "editor.background": readTokenColor(tokensCss, navyToken),
       },
       tokenColors: [],
     },
@@ -67,7 +59,8 @@ export const expressiveCode = {
       inlineButtonBackgroundIdleOpacity: "0",
       inlineButtonBackgroundHoverOrFocusOpacity: "0.2",
       inlineButtonBackgroundActiveOpacity: "0.3",
-      inlineButtonBorder: "var(--color-sidebar-border)",
+      inlineButtonBorder: "var(--color-outline)",
+      inlineButtonBorderOpacity: "1",
     },
   },
 };

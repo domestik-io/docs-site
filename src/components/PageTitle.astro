@@ -1,18 +1,45 @@
 ---
+import { breadcrumbGroups } from "../sidebar/breadcrumb";
+
 // Starlight's table of contents and skip link target this id.
 const PAGE_TITLE_ID = "_top";
 
-const { entry, id, lang } = Astro.locals.starlightRoute;
+const { entry, id, lang, sidebar, siteTitleHref } = Astro.locals.starlightRoute;
+const t = Astro.locals.t;
 // The home page of a language is the entry named after the language ("fr").
 const isHome = id === lang;
+const groups = breadcrumbGroups(sidebar);
+const updated = new Intl.DateTimeFormat(lang, {
+  dateStyle: "long",
+  timeZone: "UTC",
+}).format(entry.data.dates.validation);
 ---
 
-<h1
-  id={PAGE_TITLE_ID}
-  class:list={[
-    "pt-2xl text-on-surface",
-    isHome ? "text-brand-xl" : "text-headline-lg",
-  ]}
->
-  {entry.data.title}
-</h1>
+<div class="flex flex-col gap-md pt-2xl">
+  {groups && (
+    <nav
+      aria-label={t("domestik.breadcrumb.label")}
+      class="flex flex-wrap gap-xs text-body-sm text-on-surface-variant"
+    >
+      <a href={siteTitleHref} class="text-on-surface-variant no-underline">
+        {t("domestik.siteTitle.section")}
+      </a>
+      {groups.map((label) => (
+        <span>/ {label}</span>
+      ))}
+      <span class="font-semibold text-on-surface">/ {entry.data.title}</span>
+    </nav>
+  )}
+  <h1
+    id={PAGE_TITLE_ID}
+    class:list={[
+      "text-on-surface",
+      isHome ? "text-brand-xl" : "text-headline-lg",
+    ]}
+  >
+    {entry.data.title}
+  </h1>
+  <p class="text-body-sm text-on-surface-variant">
+    {t("domestik.page.lastUpdated", { date: updated })}
+  </p>
+</div>

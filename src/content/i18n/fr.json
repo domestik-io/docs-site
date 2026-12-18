@@ -1,3 +1,5 @@
 {
-  "domestik.siteTitle.section": "Documentation"
+  "domestik.siteTitle.section": "Documentation",
+  "domestik.breadcrumb.label": "Fil d'Ariane",
+  "domestik.page.lastUpdated": "Dernière mise à jour : {{date}}"
 }

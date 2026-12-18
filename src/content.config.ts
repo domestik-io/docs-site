@@ -14,7 +14,11 @@ export const collections = {
   i18n: defineCollection({
     loader: i18nLoader(),
     schema: i18nSchema({
-      extend: z.object({ "domestik.siteTitle.section": z.string() }),
+      extend: z.object({
+        "domestik.siteTitle.section": z.string(),
+        "domestik.breadcrumb.label": z.string(),
+        "domestik.page.lastUpdated": z.string(),
+      }),
     }),
   }),
   macros: defineCollection({
