@@ -1,0 +1,77 @@
+---
+import { isDated } from "../content/undated";
+import { breadcrumbGroups } from "../sidebar/breadcrumb";
+import { domainMenus } from "../sidebar/menus";
+
+// Starlight's table of contents and skip link target this id.
+const PAGE_TITLE_ID = "_top";
+
+const { entry, id, lang, sidebar, siteTitleHref } = Astro.locals.starlightRoute;
+const t = Astro.locals.t;
+// The home page of a language is the entry named after the language ("fr"), the home page of a
+// domain is the entry named after the domain ("fr/ci").
+const isHome = id === lang;
+const isDomainHome = domainMenus.some(
+  ({ domain }) => id === `${lang}/${domain}`,
+);
+// A component page of the reference is titled by its own identifier (the title is the slug).
+const isComponent =
+  entry.data.tags.includes("reference") &&
+  id.split("/").at(-1) === entry.data.title;
+const groups = breadcrumbGroups(sidebar);
+const validation = entry.data.dates.validation;
+const updated = new Intl.DateTimeFormat(lang, {
+  dateStyle: "long",
+  timeZone: "UTC",
+}).format(validation);
+---
+
+<div class="flex flex-col gap-md">
+  {groups && (
+    <nav aria-label={t("domestik.breadcrumb.label")}>
+      <ol
+        data-breadcrumb
+        class="flex list-none flex-wrap gap-x-xs text-body-sm text-on-surface-variant"
+      >
+        {/* Each item carries the separator that follows it, so a line never starts with "/". */}
+        <li class="inline-flex gap-xs">
+          <a href={siteTitleHref} class="text-on-surface-variant no-underline">
+            {t("domestik.siteTitle.section")}
+          </a>
+          <span aria-hidden="true">/</span>
+        </li>
+        {groups.map((label) => (
+          <li class="inline-flex gap-xs">
+            <span>{label}</span>
+            <span aria-hidden="true">/</span>
+          </li>
+        ))}
+        <li class="flex">
+          <span aria-current="page" class="font-medium text-on-surface">
+            {entry.data.title}
+          </span>
+        </li>
+      </ol>
+    </nav>
+  )}
+  <h1
+    id={PAGE_TITLE_ID}
+    class:list={[
+      "text-on-surface",
+      isHome
+        ? "text-brand-xl"
+        : isDomainHome
+          ? "text-brand-lg"
+          : isComponent
+            ? "font-mono text-mono-display"
+            : "text-display-lg-mobile md:text-display-lg",
+    ]}
+  >
+    {entry.data.title}
+  </h1>
+  {isDated(validation) && (
+    <p class="text-body-sm text-on-surface-variant">
+      {t("domestik.page.lastUpdated", { date: updated })}
+    </p>
+  )}
+</div>

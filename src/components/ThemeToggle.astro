@@ -1,0 +1,48 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+
+// One button that cycles Auto, Light, Dark. The theme is stored the way Starlight's own selector
+// stores it (`starlight-theme` in localStorage, `data-theme` on <html>), so its anti-flash script
+// and the Mermaid sync keep working. The head script of astro.config sets `data-theme-mode`.
+const t = Astro.locals.t;
+const names = JSON.stringify({
+  auto: t("domestik.theme.label", { theme: t("themeSelect.auto") }),
+  light: t("domestik.theme.label", { theme: t("themeSelect.light") }),
+  dark: t("domestik.theme.label", { theme: t("themeSelect.dark") }),
+});
+---
+
+<theme-toggle data-names={names}>
+  <button
+    type="button"
+    aria-label={t("domestik.theme.label", { theme: t("themeSelect.auto") })}
+    class="flex size-target-min cursor-pointer appearance-none items-center justify-center rounded-md border border-outline bg-surface text-on-surface hover:bg-surface-container focus-visible:ring ring-on-surface"
+  >
+    <span data-icon="auto">
+      <Icon name="laptop" size="var(--spacing-icon-sm)" />
+    </span>
+    <span data-icon="light">
+      <Icon name="sun" size="var(--spacing-icon-sm)" />
+    </span>
+    <span data-icon="dark">
+      <Icon name="moon" size="var(--spacing-icon-sm)" />
+    </span>
+  </button>
+</theme-toggle>
+
+<script>
+  import { cycleTheme, initThemeToggle } from "../scripts/theme-toggle";
+
+  initThemeToggle(document);
+
+  class ThemeToggle extends HTMLElement {
+    constructor() {
+      super();
+      // A button: Enter and Space click it natively.
+      this.querySelector("button")?.addEventListener("click", () => {
+        cycleTheme(document);
+      });
+    }
+  }
+  customElements.define("theme-toggle", ThemeToggle);
+</script>

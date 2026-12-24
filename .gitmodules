@@ -1,0 +1,4 @@
+[submodule "docs-content"]
+	path = docs-content
+	url = https://github.com/domestik-io/docs-content.git
+	branch = main
